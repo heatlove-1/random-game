@@ -555,7 +555,7 @@ html.big body{width:calc(100% / var(--u));height:calc(100% / var(--u));transform
 /* 종목 카드: 휴대폰은 2×2로 크게, 넓은 화면은 그림을 옆에 */
 .games{grid-template-columns:1fr 1fr;gap:10px}
 .game-card{border-radius:18px;transition:transform .12s,box-shadow .12s}
-.game-card .g-pic{max-height:none;aspect-ratio:30/17;object-position:50% 70%}
+.game-card .g-pic{max-height:none;aspect-ratio:30/19;object-fit:contain}
 .game-card .g-name{font-size:18px}
 .game-note{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:28px;margin-top:11px;font-size:13.5px;font-weight:800;color:var(--mute)}
 .game-note b{padding:2px 10px;border-radius:99px;background:var(--ink);color:#fff}
@@ -603,10 +603,6 @@ html.big body{width:calc(100% / var(--u));height:calc(100% / var(--u));transform
   .hero{height:128px}
   .hero i.front{--s:98px}
   .hero i.back{--s:70px;bottom:24px}
-  .game-card{display:grid;grid-template-columns:104px 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:0;text-align:left;min-height:76px}
-  .game-card .g-pic{grid-row:1/3;width:104px;height:100%;aspect-ratio:auto;margin:0;border-bottom:0;border-right:2.5px solid var(--ink)}
-  .game-card .g-name{align-self:end}
-  .game-card .g-desc{align-self:start}
 }
 @media (prefers-reduced-motion:reduce){
   .hero i,.hero i span,.hero i .fa,.hero i .fb,.hero-floor,.beam,#scrResult.rays::after,.pick .ava img{animation:none}
@@ -634,9 +630,8 @@ html.wide #scrSetup #names{flex:1 1 0;min-height:84px;resize:none}
 html.wide #scrSetup .saved{max-height:84px;overflow-y:auto}
 /* ② 종목: 네 장을 한 줄에. 그림은 카드 위쪽에 통째로 보입니다 */
 html.wide #scrSetup .games{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-html.wide #scrSetup .game-card{display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 0 9px;text-align:center;min-height:0}
-html.wide #scrSetup .game-card .g-pic{width:100%;height:auto;aspect-ratio:30/17;margin:0 0 6px;border-right:0;border-bottom:2.5px solid var(--ink)}
-html.wide #scrSetup .game-card .g-name,html.wide #scrSetup .game-card .g-desc{align-self:center}
+html.wide #scrSetup .game-card{padding-bottom:7px}
+html.wide #scrSetup .game-card .g-pic{margin-bottom:4px}
 /* ③ 뽑는 방법: 종목 아래에 한 줄로 작게 */
 html.wide #scrSetup .col2>.blk:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px 11px}
 html.wide #scrSetup .col2>.blk:last-child::before,html.wide #scrSetup .col2>.blk:last-child::after{display:none}
@@ -663,7 +658,10 @@ html.wide #scrSetup .tm-col h4{padding:4px 10px;font-size:14px}
 html.wide #scrSetup .tm-list{gap:4px;padding:6px;min-height:42px}
 html.wide #scrSetup .tm-list button{min-height:30px;padding:2px 10px;font-size:13px}
 html.wide #scrSetup .tm-edit .row-btns{margin-top:8px}
-/* 창이 낮은 노트북: 한 줄 소개를 숨기고 무대 띠와 종목 그림을 조금 줄여 한 화면에 맞춥니다 */
+/* 창이 낮은 노트북: 종목 그림을 자르지 않고, 카드 묶음의 너비를 줄여서(그림이 통째로 작아짐) 한 화면에 맞춥니다 */
+@media (max-height:719px){
+  html.wide #scrSetup .games{max-width:760px;width:100%;margin-inline:auto}
+}
 @media (max-height:679px){
   html.wide #scrSetup .tagline{display:none}
   html.wide #scrSetup .top-row .hero{height:80px}
@@ -671,12 +669,16 @@ html.wide #scrSetup .tm-edit .row-btns{margin-top:8px}
   html.wide #scrSetup .top-row .hero i.back{--s:50px;bottom:14px}
   html.wide #scrSetup .logo{font-size:40px}
   html.wide #scrSetup .setup-main{padding-top:10px}
-  html.wide #scrSetup .games{max-width:720px;width:100%;margin-inline:auto}
+  html.wide #scrSetup .games{max-width:690px}
 }
 @media (max-height:619px){
-  html.wide #scrSetup .games{max-width:640px}
-  html.wide #scrSetup .game-card .g-pic{aspect-ratio:30/14}
+  html.wide #scrSetup .games{max-width:560px}
   html.wide #scrSetup .game-note{display:none}
+}
+@media (max-height:584px){
+  html.wide #scrSetup .games{max-width:470px}
+  html.wide #scrSetup .game-card .g-name{font-size:15px}
+  html.wide #scrSetup .game-card .g-desc{font-size:11px}
 }
 
 /* 넓은 화면의 결과 화면: 전체 순위를 여러 줄로 펼쳐 스크롤 없이 한눈에. 순위를 펼치면 뽑힌 사람 카드는 작게 줄입니다 */
@@ -701,6 +703,17 @@ html.wide #scrResult .res-main:has(details[open]) .picks{padding:6px 0 2px}
 html.wide #scrResult .res-main:has(details[open]) .picks:not(.many) .pick .ava{height:54px}
 html.wide #scrResult .res-list details>summary{min-height:42px}
 html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
+
+/* 세로로 세운 큰 패드(두 칸 배치): 종목 그림이 통째로 보이면서도 한 화면에 들어오도록 무대 띠와 카드를 조금 줄입니다 */
+@media (min-width:860px) and (orientation:portrait){
+  .hero{height:92px}
+  .hero i.front{--s:72px}
+  .hero i.back{--s:54px;bottom:16px}
+  .col2{gap:14px}
+  .games{max-width:322px;width:100%;margin-inline:auto}
+  .game-card{padding-bottom:6px}
+  .game-card .g-pic{margin-bottom:3px}
+}
 </style>
 </head>
 <body>
@@ -947,8 +960,8 @@ const UI = {
   fit() {
     const W = innerWidth, H = innerHeight, root = document.documentElement, st = root.style, land = W >= H;
     let u = land ? Math.min(W / 900, H / 600) : W >= 860 ? Math.min(W / 860, H / 1100) : Math.min(W / 430, H / 760);
-    // 준비 화면(가로로 넓은 PC·TV): 참가자·종목·뽑는 방법 세 칸이 스크롤 없이 한눈에 들어오는 크기(1180×680)에 맞춰 키웁니다. 넘치지 않게 내림합니다
-    const uS = clamp(Math.floor(Math.min(W / 1180, H / 680) * 20 + 1e-6) / 20, 1, 2.6), wide = land && W / uS >= 1000;
+    // 준비 화면(가로로 넓은 PC·TV): 참가자·종목·뽑는 방법 종목 그림까지 스크롤 없이 한눈에 들어오는 크기(1180×704)에 맞춰 키웁니다. 넘치지 않게 내림합니다
+    const uS = clamp(Math.floor(Math.min(W / 1180, H / 704) * 20 + 1e-6) / 20, 1, 2.6), wide = land && W / uS >= 1000;
     if (land && document.querySelector('#scrSetup.on')) u = uS;
     u = clamp(Math.round(u * 20) / 20, 1, 2.6); this.u = u;
     root.classList.toggle('big', u > 1); root.classList.toggle('wide', wide);
@@ -3493,7 +3506,7 @@ const Shell = {
           shadow(g, 240, 182, 26); spr(g, run(C(9), !f), 240, 182 - (f ? 6 : 0), 88, true, -.05);
         }
       };
-      this.paint = (card, t) => { const cv = $('canvas', card), fn = scene[card.dataset.game]; if (!cv || !fn) return; if (cv.width !== 300) { cv.width = 300; cv.height = 190; } const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 300, 190); fn(g, 300, 190, t); };
+      this.paint = (card, t) => { const cv = $('canvas', card), fn = scene[card.dataset.game]; if (!cv || !fn) return; if (cv.height !== 190) { cv.width = 300; cv.height = 190; }   /* 캔버스의 기본 크기가 300×150이라, 너비만 보고 건너뛰면 그림 아래 40px(캐릭터 다리)이 잘립니다 */ const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.clearRect(0, 0, 300, 190); fn(g, 300, 190, t); };
       this.paintAll();
       $('#games').addEventListener('click', () => this.paintAll());
       // 고른 종목의 그림만 움직입니다 (움직임을 줄이도록 설정한 기기에서는 멈춰 둡니다)
