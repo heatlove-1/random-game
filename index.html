@@ -614,6 +614,70 @@ html.big body{width:calc(100% / var(--u));height:calc(100% / var(--u));transform
   .hero i .fb{display:none}
   #scrSetup.intro .drape{display:none}
 }
+
+
+/* ═════════ 가로로 넓은 화면(PC·교실 TV)의 준비 화면: 세 칸을 한 줄에 놓아 스크롤 없이 한눈에 ═════════
+   core.js의 UI.fit이 html에 wide를 붙이고, 달리는 무대 띠(#hero)를 제목 옆으로 옮깁니다 */
+html.wide #scrSetup .top-row{max-width:1400px;margin-inline:auto;padding:8px 24px 0;gap:22px;justify-content:flex-start;align-items:center}
+html.wide #scrSetup .logo{flex:none;font-size:46px}
+html.wide #scrSetup .top-row .hero{flex:1;min-width:0;height:98px}
+html.wide #scrSetup .top-row .hero i.front{--s:78px}
+html.wide #scrSetup .top-row .hero i.back{--s:58px;bottom:18px}
+html.wide #scrSetup .tagline{max-width:1400px;margin-inline:auto;padding:6px 26px 6px}
+html.wide #scrSetup .setup-main{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(250px,1fr);align-content:stretch;gap:20px;max-width:1400px;padding:6px 24px 14px}
+html.wide #scrSetup .col2{display:contents}
+html.wide #scrSetup .blk{display:flex;flex-direction:column;min-height:0}
+html.wide #scrSetup .blk>*{flex:none}
+html.wide #scrSetup #names{flex:1 1 0;min-height:84px;resize:none}
+html.wide #scrSetup .saved{max-height:84px;overflow-y:auto}
+html.wide #scrSetup .games{flex:1 1 0;min-height:0;grid-auto-rows:minmax(72px,1fr)}
+html.wide #scrSetup .game-card{grid-template-columns:clamp(64px,36%,150px) 1fr;min-height:0}
+html.wide #scrSetup .game-card .g-pic{width:100%}
+/* 종목 칸이 좁아지면 카드 글자를 줄입니다 */
+html.wide #scrSetup .games{container-type:inline-size}
+@container (max-width:340px){
+  html.wide #scrSetup .game-card{grid-template-columns:56px 1fr;column-gap:7px}
+  html.wide #scrSetup .game-card .g-name{font-size:15px}
+  html.wide #scrSetup .game-card .g-desc{font-size:11px}
+}
+/* 팀을 직접 정할 때: 셋째 칸을 넓히고, 승부 방식과 팀 나누기 단추를 한 줄에, 그 아래에 두 팀 명단을 넓게 */
+html.wide #scrSetup .setup-main:has(#teamEdit:not([hidden])){grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.5fr)}
+html.wide #scrSetup .blk:has(#teamBox:not([hidden])){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:10px;align-content:start}
+html.wide #scrSetup .blk:has(#teamBox:not([hidden]))>h2{grid-column:1/-1}
+html.wide #scrSetup .tm-box:not([hidden]){display:contents}
+html.wide #scrSetup .tm-label{display:none}
+html.wide #scrSetup .blk:has(#teamBox:not([hidden])) .seg button{padding-inline:4px;font-size:14px}
+html.wide #scrSetup .tm-edit:not([hidden]){grid-column:1/-1;min-height:0;display:flex;flex-direction:column}
+html.wide #scrSetup .tm-edit>*{flex:none}
+html.wide #scrSetup .tm-help{margin:8px 0 6px;font-size:12px;line-height:1.35}
+html.wide #scrSetup .tm-cols{flex:1 1 0;min-height:76px;overflow-y:auto;align-items:start}
+html.wide #scrSetup .tm-col h4{padding:4px 10px;font-size:14px}
+html.wide #scrSetup .tm-list{gap:4px;padding:6px;min-height:42px}
+html.wide #scrSetup .tm-list button{min-height:30px;padding:2px 10px;font-size:13px}
+html.wide #scrSetup .tm-edit .row-btns{margin-top:8px}
+
+/* 넓은 화면의 결과 화면: 전체 순위를 여러 줄로 펼쳐 스크롤 없이 한눈에. 순위를 펼치면 뽑힌 사람 카드는 작게 줄입니다 */
+html.wide #scrResult .res-list{max-width:min(1160px,100%)}
+html.wide #scrResult .res-list details>summary{max-width:560px;margin-inline:auto}
+html.wide #scrResult .rank{columns:6 168px;column-gap:0;column-rule:1.5px solid #D5DEEC}
+html.wide #scrResult .rank li{break-inside:avoid;padding:5px 10px;gap:7px;font-size:15px;border-top:0;border-bottom:1.5px solid #D5DEEC}
+html.wide #scrResult .rank .rk{min-width:36px}
+html.wide #scrResult .res-main:has(details[open]) .picks:not(.many) .pick{min-width:132px;padding:8px 16px 10px;border-radius:18px}
+html.wide #scrResult .res-main:has(details[open]) .picks:not(.many) .pick .ava{height:64px}
+html.wide #scrResult .res-main:has(details[open]) .picks:not(.many) .pick .nm{font-size:20px}
+html.wide #scrResult .res-main:has(details[open]) .res-list{margin-top:10px}
+/* 넓은 화면의 결과 화면: 아래 단추를 한 줄로 놓아 세로 자리를 아낍니다 */
+html.wide #scrResult .res-bar{flex-direction:row;justify-content:center;align-items:stretch;gap:10px}
+html.wide #scrResult .res-bar .cta{width:min(380px,36%);margin-bottom:0}
+html.wide #scrResult .res-bar .bar-row{width:min(540px,50%)}
+html.wide #scrResult .res-bar .bar-row .btn{height:100%}
+html.wide #scrResult:has(details[open]) .res-head{padding:4px 16px 0}
+html.wide #scrResult:has(details[open]) .res-title{font-size:32px}
+html.wide #scrResult .res-main:has(details[open]){padding-top:4px;padding-bottom:10px}
+html.wide #scrResult .res-main:has(details[open]) .picks{padding:6px 0 2px}
+html.wide #scrResult .res-main:has(details[open]) .picks:not(.many) .pick .ava{height:54px}
+html.wide #scrResult .res-list details>summary{min-height:42px}
+html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -858,12 +922,16 @@ function textWidth(list, px, weight = 800) {
 const UI = {
   u: 1,
   fit() {
-    const W = innerWidth, H = innerHeight, root = document.documentElement, st = root.style;
-    let u = W >= H ? Math.min(W / 900, H / 600) : W >= 860 ? Math.min(W / 860, H / 1100) : Math.min(W / 430, H / 760);
-    // 준비 화면은 가까이에서 조작하므로, 가로로 넓은 화면에서는 내용이 한눈에 들어올 만큼만 키웁니다
-    if (W >= H && document.querySelector('#scrSetup.on')) u = Math.min(u, Math.max(1, Math.min(W / 1000, H / 1010)));
+    const W = innerWidth, H = innerHeight, root = document.documentElement, st = root.style, land = W >= H;
+    let u = land ? Math.min(W / 900, H / 600) : W >= 860 ? Math.min(W / 860, H / 1100) : Math.min(W / 430, H / 760);
+    // 준비 화면(가로로 넓은 PC·TV): 참가자·종목·뽑는 방법 세 칸이 스크롤 없이 한눈에 들어오는 크기(1180×680)에 맞춰 키웁니다. 넘치지 않게 내림합니다
+    const uS = clamp(Math.floor(Math.min(W / 1180, H / 680) * 20 + 1e-6) / 20, 1, 2.6), wide = land && W / uS >= 1000;
+    if (land && document.querySelector('#scrSetup.on')) u = uS;
     u = clamp(Math.round(u * 20) / 20, 1, 2.6); this.u = u;
-    root.classList.toggle('big', u > 1);
+    root.classList.toggle('big', u > 1); root.classList.toggle('wide', wide);
+    // 넓은 화면에서는 달리는 무대 띠를 제목 옆 빈자리로 옮깁니다 (좁은 화면에서는 원래대로 참가자 칸 위)
+    const hero = document.getElementById('hero'), row = document.querySelector('#scrSetup .top-row'), main = document.querySelector('.setup-main');
+    if (hero && row && main) { if (wide) { if (hero.parentNode !== row) row.insertBefore(hero, row.querySelector('.js-sound')); } else if (hero.parentNode !== main) main.prepend(hero); }
     if (u > 1) { st.setProperty('--u', u); st.setProperty('--vw', W / u / 100 + 'px'); st.setProperty('--vh', H / u / 100 + 'px'); }
     else { st.removeProperty('--u'); st.removeProperty('--vw'); st.removeProperty('--vh'); }
   }
@@ -2034,7 +2102,6 @@ class PlayStage extends Stage3D {
       let uv = v.pose === 'stand' ? v.c.uvS : v.pose === 'pull' ? v.c.uvP : v.moving && !(Math.floor((v.ph + .785) / 1.571) & 1) ? v.c.uvB : v.c.uv; if (v.flip) uv = [uv[2], uv[1], uv[0], uv[3]];
       const lean = v.moving ? (v.flip ? -1 : 1) * (.05 + Math.sin(v.ph * 2) * .05) : 0, y = v.y + v.hop - .08 * v.sc;
       bc.bill(v.x, y, v.z, 1.9 * v.sc, 1.9 * v.sc * (v.sy || 1), Rv, Up, uv, col, v.add, v.rot + lean, v.py || 0);
-      if (v.flag > 0) { bf.bill(v.x - .55 * Rv[0], y + 1.2, v.z - .55 * Rv[2], .07, 1.25, Rv, Up, U.white, [1, 1, 1, 1]); bf.bill(v.x - .27 * Rv[0], y + 2.02, v.z - .27 * Rv[2], .56, .4, Rv, Up, U.sq, [.91, .25, .23, 1]); }
       if (v.lucky) bf.bill(v.x, y + .05, v.z, 2.2 * v.sc, 2.2 * v.sc, Rv, Up, U.ring, [.6, 1, .6, .5 + Math.sin(this.t * 6 + v.i) * .15]);
     }
   }
@@ -2427,10 +2494,6 @@ class MugungView extends Stage3D {
       if (v.state === 'out' || v.state === 'cheer') { col[0] = .74; col[1] = .76; col[2] = .84; }
       bc.bill(v.x, y, v.z, 1.9, 1.9, Rv, Up, v.state === 'cheer' || v.state === 'pass' ? v.c.uvS : moving && !(Math.floor((v.ph + .785) / 1.571) & 1) ? v.c.uvB : v.c.uv, col, 0, rot, 0);
       if (v.cloak) bf.bill(v.x, y + .05, v.z, 2.2, 2.2, Rv, Up, U.ring, [.7, .88, 1, .5]);
-      if (v.flag > 0) {   // 탈락 깃발
-        bf.bill(v.x - .55 * Rv[0], y + 1.2, v.z - .55 * Rv[2], .07, 1.25, Rv, Up, U.white, [1, 1, 1, 1]);
-        bf.bill(v.x - .27 * Rv[0], y + 2.02, v.z - .27 * Rv[2], .56, .4, Rv, Up, U.sq, [.91, .25, .23, 1]);
-      }
     }
     // 술래: 종이 인형처럼 뒤집히며 돌아봄
     const bp = this.bp; bp.reset();
