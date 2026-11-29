@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12지신 복불복 대작전</title>
-<meta name="description" content="달리기, 서바이벌, 줄다리기로 뽑는 랜덤 뽑기 대회. 행운과 악운이 순위를 뒤집습니다.">
+<meta name="description" content="발표 뽑기, 게임 뽑기, 자리 뽑기, 모둠 뽑기, 퀴즈 경주. 교실에서 쓰는 12지신 뽑기 앱입니다.">
 <meta name="theme-color" content="#211760">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -620,7 +620,6 @@ html.wide #scrSetup .logo{flex:none;font-size:46px}
 html.wide #scrSetup .top-row .hero{flex:1;min-width:0;height:98px}
 html.wide #scrSetup .top-row .hero i.front{--s:78px}
 html.wide #scrSetup .top-row .hero i.back{--s:58px;bottom:18px}
-html.wide #scrSetup .tagline{max-width:1400px;margin-inline:auto;padding:6px 26px 6px}
 html.wide #scrSetup .setup-main{grid-template-columns:minmax(0,.42fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-content:stretch;align-items:stretch;gap:20px;max-width:1400px;padding:4px 24px 8px}
 html.wide #scrSetup .col2{display:flex;flex-direction:column;gap:12px;min-height:0}
 /* ① 참가자: 왼쪽 칸을 위아래로 가득 */
@@ -633,23 +632,23 @@ html.wide #scrSetup .games{grid-template-columns:repeat(4,minmax(0,1fr));gap:10p
 html.wide #scrSetup .game-card{padding-bottom:7px}
 html.wide #scrSetup .game-card .g-pic{margin-bottom:4px}
 /* ③ 뽑는 방법: 종목 아래에 한 줄로 작게 */
-html.wide #scrSetup .col2>.blk:last-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px 11px}
-html.wide #scrSetup .col2>.blk:last-child::before,html.wide #scrSetup .col2>.blk:last-child::after{display:none}
-html.wide #scrSetup .col2>.blk:last-child>h2{flex:none;margin:0;padding:0;border:0}
-html.wide #scrSetup .col2>.blk:last-child .seg{flex:1 1 230px;max-width:430px}
-html.wide #scrSetup .col2>.blk:last-child .seg button{min-height:44px}
-html.wide #scrSetup .col2>.blk:last-child>.count-row{flex:none;margin:0 0 0 auto;gap:14px}
+html.wide #scrSetup .col2>.blk-mode{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px 11px}
+html.wide #scrSetup .col2>.blk-mode::before,html.wide #scrSetup .col2>.blk-mode::after{display:none}
+html.wide #scrSetup .col2>.blk-mode>h2{flex:none;margin:0;padding:0;border:0}
+html.wide #scrSetup .col2>.blk-mode .seg{flex:1 1 230px;max-width:430px}
+html.wide #scrSetup .col2>.blk-mode .seg button{min-height:44px}
+html.wide #scrSetup .col2>.blk-mode>.count-row{flex:none;margin:0 0 0 auto;gap:14px}
 html.wide #scrSetup .tm-box:not([hidden]){display:contents}
 html.wide #scrSetup .tm-label{display:none}
 /* 팀을 직접 정할 때: 종목 칸을 이름만 한 줄로 줄이고, 그 자리에 두 팀 명단을 넓게 폅니다 */
-html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:first-child{display:flex;align-items:center;gap:14px;padding:10px 16px 13px}
-html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:first-child::before,html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:first-child::after{display:none}
-html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:first-child>h2{flex:none;margin:0;padding:0;border:0}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games{display:flex;align-items:center;gap:14px;padding:10px 16px 13px}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games::before,html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games::after{display:none}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games>.blk-head{flex:none;margin:0;padding:0;border:0}
 html.wide #scrSetup .col2:has(#teamEdit:not([hidden])) .games{flex:1}
 html.wide #scrSetup .col2:has(#teamEdit:not([hidden])) .game-card{flex-direction:row;justify-content:center;padding:8px 6px 10px}
 html.wide #scrSetup .col2:has(#teamEdit:not([hidden])) .game-card .g-pic,html.wide #scrSetup .col2:has(#teamEdit:not([hidden])) .game-card .g-desc,html.wide #scrSetup .col2:has(#teamEdit:not([hidden])) .game-note{display:none}
-html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:last-child{flex:1 1 0;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 14px}
-html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk:last-child .seg{max-width:none}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-mode{flex:1 1 0;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 14px}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-mode .seg{max-width:none}
 html.wide #scrSetup .tm-edit:not([hidden]){grid-column:1/-1;align-self:stretch;min-height:0;display:flex;flex-direction:column}
 html.wide #scrSetup .tm-edit>*{flex:none}
 html.wide #scrSetup .tm-help{margin:0 0 6px;font-size:12px;line-height:1.35}
@@ -663,7 +662,6 @@ html.wide #scrSetup .tm-edit .row-btns{margin-top:8px}
   html.wide #scrSetup .games{max-width:760px;width:100%;margin-inline:auto}
 }
 @media (max-height:679px){
-  html.wide #scrSetup .tagline{display:none}
   html.wide #scrSetup .top-row .hero{height:80px}
   html.wide #scrSetup .top-row .hero i.front{--s:66px}
   html.wide #scrSetup .top-row .hero i.back{--s:50px;bottom:14px}
@@ -714,6 +712,248 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
   .game-card{padding-bottom:6px}
   .game-card .g-pic{margin-bottom:3px}
 }
+
+/* 소리 단추: 배경 음악까지 켜져 있으면 음표 딱지를 붙입니다 (음악 + 효과음 → 효과음만 → 끔) */
+.icon-btn{position:relative}
+.icon-btn.mus::after{content:"♪";position:absolute;right:-5px;top:-6px;width:21px;height:21px;border:2px solid var(--ink);border-radius:50%;background:var(--mint);color:var(--ink);font-size:13px;font-weight:900;line-height:17px;text-align:center}
+
+/* ═════════ 용도 탭과 용도별 설정 칸 (발표 · 게임 · 자리 · 모둠 · 퀴즈) ═════════ */
+.uses{flex:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 12px 10px}
+.uses button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:4px 2px;border:2.5px solid var(--ink);border-radius:14px;background:rgba(255,246,220,.13);color:var(--cream);font-weight:900;font-size:14px;line-height:1.1;white-space:nowrap}
+.uses button span{font-size:18px;line-height:1.1}
+.uses button i{font-style:normal;display:none}
+.uses button[aria-selected="true"]{background:var(--sun);color:var(--ink);box-shadow:0 3px 0 var(--shadow);transform:translateY(-2px)}
+@media (min-width:700px){
+  .uses button{flex-direction:row;gap:7px;min-height:46px;font-size:16px}
+  .uses button i{display:inline;margin-left:-4px}
+}
+.blk-head .tgl{font-size:14px;align-items:center}
+.tool-body{display:flex;flex-direction:column;gap:12px}
+.t-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.t-row .seg{flex:1 1 190px}
+.t-row .seg button,.cond .seg button{min-height:44px}
+.t-lab{font-weight:800;font-size:15px;white-space:nowrap}
+.t-grp{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+.t-grp.wide{flex:1 1 230px}
+.t-grp .seg{flex:1 1 auto}
+.t-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-size:15px}
+.t-head span{margin-left:6px;font-weight:700;color:var(--mute);font-size:13px}
+.t-mini{display:flex;gap:6px}
+.t-mini .chip-btn{min-height:38px;padding:3px 12px;font-size:13px}
+.t-two{display:grid;gap:10px}
+@media (min-width:860px){.t-two{grid-template-columns:1fr 1fr;gap:10px 18px}}
+.t-help{font-size:13px;font-weight:600;color:var(--mute);line-height:1.45}
+.t-help.big{font-size:15px;color:var(--ink);line-height:1.5}
+.t-sum{font-size:15px;font-weight:700}
+.t-sum b{font-weight:900}
+.t-empty{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
+.blk-tool .stepper button,.cond .stepper button{width:40px;height:40px;font-size:21px}
+.blk-tool .stepper output,.cond .stepper output{min-width:38px;font-size:18px}
+.stepper button:disabled{opacity:.35}
+.tgl{display:flex;align-items:flex-start;gap:9px;font-weight:800;font-size:15px;line-height:1.35;cursor:pointer}
+.tgl input{flex:none;appearance:none;-webkit-appearance:none;position:relative;width:44px;height:26px;margin:0;border:2.5px solid var(--ink);border-radius:99px;background:#fff;transition:background .15s;cursor:pointer}
+.tgl input::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--ink);transition:transform .15s}
+.tgl input:checked{background:var(--mint)}
+.tgl input:checked::after{transform:translateX(18px)}
+.tgl small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.blk-tool input[type="text"]{flex:1 1 auto;width:100%;min-width:0;height:44px;border:var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);color-scheme:light;font:inherit;font-weight:700;font-size:15px}
+.blk-tool input[type="text"]::placeholder{color:#9C96BE;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:3px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;font-size:14px}
+.chip b{margin-left:5px;padding:0 6px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px}
+.chip.done{background:#E9E4F7;color:#8A84B0}
+.chip.off{background:#F3F1F8;color:#B1ACCB;border-style:dashed;text-decoration:line-through}
+.chip.on{background:var(--sun)}
+.chip.m{background:#CFE4FF}
+.chip.f{background:#FFD6E4}
+.chip.m b{background:#1F5FE0}
+.chip.f b{background:#E8336D}
+.badge{display:inline-block;min-width:1.5em;margin-left:3px;padding:0 5px;border-radius:99px;background:var(--berry);color:#fff;font-size:12px;text-align:center}
+
+/* 교실 그림 (설정 칸의 작은 그림과 결과 자리표가 같이 씁니다) */
+.seat-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.seat-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.room{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.room.flip{flex-direction:column-reverse}
+.chalk{width:60%;padding:2px 0 3px;border:2px solid var(--ink);border-radius:8px;background:#2B6A4D;color:#fff;font-size:12px;font-weight:900;text-align:center}
+.desks{position:relative;width:100%}
+.desk{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;overflow:hidden;scale:.92}
+.seat-map .desk{border:2px solid var(--ink);border-radius:6px;background:#fff;font-weight:800;font-size:10px;line-height:1.1}
+.seat-map .desk span{max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.seat-map .desk.fr{box-shadow:inset 0 0 0 3px var(--mint)}
+.seat-map .desk.fx{background:var(--sun)}
+.seat-map .desk.off{background:transparent;border-style:dashed;border-color:#B9B4D6;box-shadow:none}
+@media (max-width:859px){.seat-wrap{grid-template-columns:1fr}}
+
+/* 조건 정하기 창 */
+.share.cond{display:flex;flex-direction:column;max-height:min(calc(88*var(--vh)),760px)}
+.cond-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin-top:10px;padding-right:4px}
+.cond-body section{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:2px dashed rgba(26,18,64,.25)}
+.cond-body h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:16px;font-weight:900}
+.cond-body h4 small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.cond-body select,.sheet select{height:44px;min-width:0;flex:1 1 120px;border:var(--line);border-radius:12px;padding:0 10px;background:#fff;color:var(--ink);color-scheme:light;font:inherit;font-weight:700;font-size:15px}
+.sheet select{width:100%}
+.apart{display:flex;flex-wrap:wrap;gap:6px}
+.apart span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;font-size:14px}
+.apart span button{width:26px;height:26px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;line-height:1;padding:0}
+.apart i{font-style:normal;font-size:13px;color:var(--mute)}
+.sheet-btns.one{grid-template-columns:1fr}
+.sheet canvas.qr{display:block;width:min(240px,70%);height:auto;margin:4px auto 12px;border:var(--line);border-radius:10px;image-rendering:pixelated}
+
+/* ═════════ 도구 화면: 발표 · 자리 · 모둠 · 퀴즈가 함께 씁니다 ═════════ */
+.tool{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#tName{font-size:22px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;color:var(--sun)}
+.t-bar{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.t-bar>*{width:auto}
+.t-bar .cta{min-height:50px;font-size:17px;border-radius:14px;box-shadow:0 3px 0 var(--shadow)}
+.t-bar .cta:disabled{opacity:.6}
+@media (min-width:860px){.t-bar{grid-template-columns:repeat(var(--n,3),minmax(0,230px));justify-content:center}}
+.flyer{position:absolute;z-index:5;pointer-events:none;object-fit:contain;animation:flyHop .22s ease-in-out infinite alternate}
+.flyer.flip{scale:-1 1}
+@keyframes flyHop{to{translate:0 -8px}}
+.t-tools{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.t-tools .chip-btn{min-height:38px;padding:3px 13px}
+.t-tools .chip-btn.warn{background:var(--berry);color:#fff}
+.t-tools [aria-pressed="true"]{background:var(--sun)}
+
+/* 타이머 */
+.timer{position:absolute;right:10px;top:10px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px 10px;border:var(--line);border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 var(--shadow)}
+.timer output{font-size:clamp(34px,calc(8*var(--vw)),60px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.timer div{display:flex;gap:5px}
+.timer .chip-btn{min-height:36px;padding:2px 12px}
+.timer.warn output{color:#E8336D;animation:tmBlink .5s steps(2) infinite}
+.timer.end{background:var(--berry);color:#fff}
+@keyframes tmBlink{50%{opacity:.35}}
+
+/* 발표 뽑기 */
+.t-pick{padding:6px}
+.pk-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,6),var(--tw,90px));justify-content:center;align-content:center;transition:opacity .3s,filter .3s}
+.pk-tile{position:relative;width:var(--tw);height:calc(var(--tw)*1.24);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(var(--tw)*.04);border-radius:calc(var(--tw)*.18);transition:transform .08s}
+.pk-tile img{width:calc(var(--tw)*.8);height:calc(var(--tw)*.8);object-fit:contain;filter:brightness(.7) saturate(.75)}
+.pk-tile span{max-width:100%;font-size:clamp(9px,calc(var(--tw)*.17),20px);font-weight:900;line-height:1.25;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-tile b{position:absolute;right:5%;top:3%;min-width:1.5em;padding:0 .35em;border-radius:99px;background:var(--mint);color:var(--ink);font-size:clamp(8px,calc(var(--tw)*.13),14px);line-height:1.5;text-align:center}
+.pk-tile.done{opacity:.3}
+.pk-tile.spot{z-index:2;transform:scale(1.14);background:radial-gradient(circle at 50% 45%,rgba(255,240,170,.98),rgba(255,210,63,.6) 55%,transparent 74%)}
+.pk-tile.spot img,.pk-tile.hit img{filter:none}
+.pk-tile.hit{z-index:3;transform:scale(1.2);background:var(--sun);box-shadow:0 0 0 3px var(--ink),0 6px 0 var(--shadow)}
+.pk-tile.hit span,.pk-tile.spot span{color:var(--ink)}
+.t-pick.won .pk-grid{opacity:.2;filter:blur(1.5px)}
+.pk-win{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;pointer-events:none;box-sizing:border-box}
+.pk-win[hidden]{display:none}
+.pk-say{font-size:clamp(16px,min(calc(5*var(--vw)),calc(var(--th,600px)*.075)),34px);font-weight:900;color:var(--sun);text-shadow:3px 3px 0 var(--berry)}
+.pk-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:100%;--cw:220px}
+.pk-card{display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--cw);padding:calc(var(--cw)*.05) calc(var(--cw)*.04) calc(var(--cw)*.07);border:var(--line);border-radius:calc(var(--cw)*.12);background:var(--cream);color:var(--ink);box-shadow:0 6px 0 var(--shadow);animation:pickIn .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.12s)}
+.pk-card img{height:calc(var(--cw)*.62);width:auto;animation:winHop .56s ease-in-out infinite alternate}
+.pk-card strong{max-width:100%;font-size:calc(var(--cw)*.24);font-weight:900;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;text-align:center}
+
+/* 자리 뽑기 */
+.t-seat{align-items:center;justify-content:center;gap:8px;padding:8px 12px}
+.t-seat .room{flex:none;width:auto;gap:10px}
+.t-seat .chalk{width:min(62%,460px);min-width:120px;padding:4px 0 5px;border-radius:10px;font-size:15px}
+.t-seat .t-tools{min-height:38px}
+.t-seat .desks{width:auto;flex:none}
+.t-seat .desk{border:2.5px solid var(--ink);border-radius:calc(var(--dh,48px)*.16);background:var(--cream);color:var(--ink)}
+.t-seat .desk img{flex:none;width:var(--ih,30px);height:var(--ih,30px);object-fit:contain}
+.t-seat .desk span{max-width:96%;font-size:12px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden}
+.t-seat .desks.row .desk{flex-direction:row;gap:calc(var(--dw)*.05);padding:0 calc(var(--dw)*.04)}
+.t-seat .desks.row .desk span{flex:0 1 auto;min-width:0;max-width:none}
+.t-seat .desk.empty{background:transparent;border-style:dashed;border-color:rgba(255,255,255,.35)}
+.t-seat .desk.wait{background:rgba(255,246,220,.16)}
+.t-seat .desk.wait>*{visibility:hidden}
+.t-seat .desk:not(.wait):not(.empty) img{animation:deskIn .32s cubic-bezier(.2,1.6,.4,1)}
+.t-seat.swap .desk{cursor:pointer}
+.t-seat .desk.sel{background:var(--sun);box-shadow:0 0 0 4px var(--berry)}
+.seat-view{flex:none;font-size:13px;font-weight:700;color:var(--lilac)}
+@keyframes deskIn{from{transform:scale(.2)}}
+
+/* 모둠 뽑기 */
+.t-group{padding:8px 10px}
+.gp-board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:10px;align-content:center}
+.gp-card{min-width:0;border:var(--line);border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 var(--shadow);overflow:hidden}
+.gp-card h3{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:4px 12px 5px;border-bottom:2.5px solid var(--ink);background:hsl(var(--h) 85% 86%);font-size:17px;font-weight:900}
+.gp-card h3 small{font-size:12px;font-weight:700;color:var(--mute)}
+.gp-card ul{list-style:none;margin:0;padding:3px 8px 5px;display:grid;grid-template-rows:repeat(var(--lr,5),var(--row,34px));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:6px}
+.gp-card li{display:flex;align-items:center;gap:calc(var(--row,34px)*.22);min-width:0;font-weight:800;font-size:calc(var(--row,34px)*.5)}
+.gp-card li img{height:92%;width:auto}
+.gp-card li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-card li.wait>*{visibility:hidden}
+
+/* 퀴즈 경주 */
+.t-quiz{padding:8px 10px}
+.qz-lanes{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:6px;--rs:56px}
+.qz-lane{display:grid;grid-template-columns:minmax(70px,17%) minmax(0,1fr) auto;align-items:center;gap:10px;min-height:0;padding:0 8px;border-radius:14px;background:rgba(255,246,220,.1)}
+.qz-lane.lead{background:rgba(255,210,63,.24)}
+.qz-name{display:flex;align-items:center;gap:6px;min-width:0;font-weight:900;font-size:clamp(13px,calc(var(--rs)*.34),28px);color:var(--cream)}
+.qz-name kbd{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:rgba(255,255,255,.2);font:inherit;font-size:.66em}
+.qz-name kbd:empty{display:none}
+.qz-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qz-track{position:relative;align-self:end;height:calc(var(--rs)*.46);margin-bottom:calc(var(--rs)*.1);display:grid;grid-template-columns:repeat(var(--goal),1fr);border:2.5px solid var(--ink);border-radius:8px;background:#E8763C linear-gradient(90deg,transparent calc(100% - 14px),#fff calc(100% - 14px)) }
+.qz-track i{border-left:2px solid rgba(255,255,255,.75)}
+.qz-track i:first-child{border-left:0}
+.qz-run{position:absolute;left:0;bottom:8%;width:var(--rs);height:var(--rs);object-fit:contain;pointer-events:none;transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.qz-pop{position:absolute;left:0;bottom:calc(var(--rs)*.95);width:var(--rs);text-align:center;font-size:calc(var(--rs)*.42);font-weight:900;color:var(--sun);text-shadow:2px 2px 0 var(--ink);opacity:0;pointer-events:none}
+.qz-pop.go{animation:qzPop .9s ease-out}
+@keyframes qzPop{0%{opacity:0;transform:translateY(40%)}20%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
+.qz-btns{display:flex;align-items:center;gap:6px}
+.qz-btns button{width:calc(var(--rs)*.82);height:calc(var(--rs)*.82);min-width:36px;min-height:36px;border:2.5px solid var(--ink);border-radius:50%;padding:0;font-weight:900;font-size:calc(var(--rs)*.44);line-height:1}
+.qz-plus{background:var(--sun);box-shadow:0 3px 0 var(--shadow)}
+.qz-plus:active{transform:translateY(3px);box-shadow:none}
+.qz-minus{background:#fff;scale:.72}
+.qz-btns button:disabled{opacity:.35}
+@media (max-width:600px){
+  .qz-lane{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:0 8px;padding:3px 8px 0}
+  .qz-name{grid-column:1;grid-row:1;font-size:15px}
+  .qz-track{grid-column:1;grid-row:2}
+  .qz-btns{grid-column:2;grid-row:1/3}
+}
+.qz-win{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:12px;background:rgba(10,6,40,.6)}
+.qz-win[hidden]{display:none}
+.qz-card{display:flex;flex-direction:column;align-items:center;gap:2px;width:min(440px,100%);max-height:100%;overflow-y:auto;padding:14px 18px 16px;border:var(--line);border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 6px 0 var(--shadow);animation:pickIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.qz-card p{font-size:clamp(14px,calc(var(--th,600px)*.045),20px);font-weight:900;color:var(--mute)}
+.qz-card img{height:clamp(46px,calc(var(--th,600px)*.24),170px);width:auto;animation:winHop .56s ease-in-out infinite alternate}
+.qz-card strong{font-size:clamp(20px,min(calc(7*var(--vw)),calc(var(--th,600px)*.1)),54px);font-weight:900;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.qz-card ol{list-style:none;width:100%;margin:8px 0 0;padding:0;border-top:2px dashed rgba(26,18,64,.3)}
+.qz-card li{display:flex;gap:10px;padding:3px 4px;font-weight:800;font-size:15px}
+.qz-card li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qz-card li i{font-style:normal;color:var(--mute)}
+
+/* 가로로 넓은 화면(PC · TV)의 준비 화면: 탭을 제목 아래 한 줄로, 용도별 설정 칸은 오른쪽을 가득 */
+html.wide #scrSetup .tagline{display:none}
+html.wide #scrSetup .uses{width:100%;max-width:1400px;margin:3px auto 0;padding:0 24px 1px}
+html.wide #scrSetup .uses button{min-height:44px}
+/* 창이 낮으면(core.js가 html에 low를 붙임) 무대 띠 자리에 탭이 들어갑니다 */
+html.wide.low #scrSetup #hero{display:none}
+html.wide.low #scrSetup .top-row .uses{flex:1;min-width:0;width:auto;max-width:none;margin:0;padding:0;gap:5px}
+html.wide.low #scrSetup .top-row .uses button{font-size:15px;gap:5px}
+html.wide.low #scrSetup .setup-main{padding-top:10px}
+html.wide.low #scrSetup .blk-tool .chip-btn{min-height:38px;padding:4px 13px}
+html.wide.low #scrSetup .blk-tool .t-row .seg button{min-height:40px}
+html.wide.low #scrSetup .blk-tool input[type="text"]{height:40px}
+html.wide.low #scrSetup .blk-tool .stepper button{width:36px;height:36px;font-size:19px}
+html.wide.low #scrSetup .blk-tool .tool-body{gap:9px}
+html.wide.low #scrSetup .t-help{font-size:12px;line-height:1.35}
+html.wide #scrSetup .blk-tool:not([hidden]){flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+html.wide #scrSetup .blk-tool>h2{flex:none}
+html.wide #scrSetup .blk-tool .tool-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-right:4px}
+html.wide #scrSetup #pickBody{overflow:hidden}
+html.wide #scrSetup #pickBody>*{flex:none}
+html.wide #scrSetup #pickBody .chips{flex:1 1 0;min-height:42px;overflow-y:auto;align-content:flex-start;padding:2px}
+html.wide #scrSetup .t-mini .chip-btn{min-height:32px}
+html.wide #scrSetup .blk-tool .chip{min-height:32px;padding:2px 10px;font-size:13.5px}
+html.wide #scrSetup .blk-tool .chips{gap:5px}
+
+/* 인쇄: 자리표 그림만 */
+#printBox{display:none}
+@media print{
+  html,body{height:auto!important;width:auto!important;transform:none!important;overflow:visible!important;background:#fff!important}
+  body>*:not(#printBox){display:none!important}
+  #printBox{display:block}
+  #printBox img{display:block;width:100%;height:auto}
+}
+
+/* 팀을 직접 정할 때(넓은 화면): 종목 칸이 한 줄로 줄어들면 제목과 '짧게 하기'를 위아래로 */
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games>.blk-head{flex-direction:column;align-items:flex-start;gap:4px}
+html.wide #scrSetup .col2:has(#teamEdit:not([hidden]))>.blk-games>.blk-head .tgl{font-size:12px}
 </style>
 </head>
 <body>
@@ -729,8 +969,9 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
         <h1 class="logo" aria-label="12지신 복불복 대작전"><span class="lk" aria-hidden="true">12지신</span><span class="lrow" aria-hidden="true"><span class="lt a">복</span><span class="lt b">불</span><span class="lt c">복</span><span class="lw">대작전</span></span></h1>
         <button type="button" class="icon-btn js-sound" aria-label="소리 켜기 또는 끄기">🔊</button>
       </div>
-      <p class="tagline">행운과 악운이 순위를 뒤집는 뽑기 대회</p>
+      <p class="tagline">오늘은 무엇을 뽑을까요?</p>
     </header>
+    <nav class="uses" id="uses" role="tablist" aria-label="무엇을 뽑나요?"></nav>
 
     <main class="setup-main">
       <div class="hero" id="hero" aria-hidden="true"></div>
@@ -744,6 +985,7 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
           placeholder="이름을 한 줄에 하나씩 적어 주세요.&#10;쉼표로 구분해도 됩니다."></textarea>
         <div class="row-btns">
           <button type="button" class="chip-btn" id="btnFill">번호로 채우기</button>
+          <button type="button" class="chip-btn" id="btnFillTeam">모둠 이름</button>
           <button type="button" class="chip-btn" id="btnSave">명단 저장</button>
           <button type="button" class="chip-btn" id="btnClear">지우기</button>
         </div>
@@ -752,8 +994,8 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
       </section>
 
       <div class="col2">
-        <section class="blk" aria-labelledby="hGame">
-          <h2 id="hGame">종목</h2>
+        <section class="blk blk-games" aria-labelledby="hGame">
+          <div class="blk-head"><h2 id="hGame">종목</h2><label class="tgl"><input type="checkbox" id="chkShort"><span>짧게 하기</span></label></div>
           <div class="games" id="games" role="radiogroup" aria-labelledby="hGame">
             <button type="button" class="game-card" role="radio" data-game="race">
               <canvas class="g-pic" aria-hidden="true"></canvas>
@@ -779,7 +1021,7 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
           <p class="game-note" id="gameNote" aria-live="polite"></p>
         </section>
 
-        <section class="blk" aria-labelledby="hMode">
+        <section class="blk blk-mode" aria-labelledby="hMode">
           <h2 id="hMode">뽑는 방법</h2>
           <div class="seg" id="segMode" role="radiogroup" aria-labelledby="hMode"></div>
           <div class="tm-box" id="teamBox" hidden>
@@ -803,6 +1045,10 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
             </div>
           </div>
         </section>
+        <section class="blk blk-tool" id="blkPick" hidden aria-labelledby="hPick"><h2 id="hPick">발표 뽑기</h2><div class="tool-body" id="pickBody"></div></section>
+        <section class="blk blk-tool" id="blkSeat" hidden aria-labelledby="hSeat"><h2 id="hSeat">교실 자리</h2><div class="tool-body" id="seatBody"></div></section>
+        <section class="blk blk-tool" id="blkGroup" hidden aria-labelledby="hGroup"><h2 id="hGroup">모둠 나누기</h2><div class="tool-body" id="groupBody"></div></section>
+        <section class="blk blk-tool" id="blkQuiz" hidden aria-labelledby="hQuiz"><h2 id="hQuiz">퀴즈 경주</h2><div class="tool-body" id="quizBody"></div></section>
       </div>
     </main>
 
@@ -831,6 +1077,16 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
       <button type="button" class="btn" id="btnSpeed" aria-pressed="false">2배속</button>
       <button type="button" class="btn" id="btnSkip">결과 바로 보기</button>
     </footer>
+  </section>
+
+  <!-- 발표 뽑기 · 자리 뽑기 · 모둠 뽑기 · 퀴즈 경주가 함께 쓰는 화면 -->
+  <section class="screen" id="scrTool">
+    <header class="g-top">
+      <div class="g-title"><span id="tName"></span><span class="g-stat" id="tStat"></span></div>
+      <button type="button" class="icon-btn js-sound" aria-label="소리 켜기 또는 끄기">🔊</button>
+    </header>
+    <div class="tool" id="tool"></div>
+    <footer class="bar t-bar" id="tBar"></footer>
   </section>
 
   <!-- 같이 보기: 링크로 들어온 화면 -->
@@ -893,6 +1149,14 @@ html.wide #scrResult .res-list details[open]>summary{margin-bottom:8px}
     <div class="sheet-btns"><button type="button" class="btn" id="shareClose">닫기</button><button type="button" class="btn ok" id="shareGo">입장하기</button></div>
   </div>
 </div>
+<div class="share-wrap" id="cond" hidden>
+  <div class="share cond" role="dialog" aria-modal="true" aria-labelledby="condTitle">
+    <h3 id="condTitle">조건 정하기</h3>
+    <div class="cond-body" id="condBody"></div>
+    <div class="sheet-btns one"><button type="button" class="btn ok" id="condClose">닫기</button></div>
+  </div>
+</div>
+<div id="printBox" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -932,6 +1196,7 @@ function makeRng(seed) {
 }
 const newSeed = () => { const b = new Uint32Array(1); try { crypto.getRandomValues(b); } catch (e) { b[0] = Math.random() * 4294967296; } return b[0] >>> 0; };
 let Seed = makeRng(newSeed());   // 경기를 시작할 때마다 새 번호로 바꿉니다
+let SHORT = false;               // 이번 경기를 짧게 하는지 (같이 보기 링크에도 담깁니다)
 const SIM_DT = 1 / 240;          // 달리기·줄다리기 계산 간격(초). 화면 속도와 상관없이 항상 이 간격으로 계산합니다
 
 function gauss() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
@@ -968,6 +1233,10 @@ const UI = {
     // 넓은 화면에서는 달리는 무대 띠를 제목 옆 빈자리로 옮깁니다 (좁은 화면에서는 원래대로 참가자 칸 위)
     const hero = document.getElementById('hero'), row = document.querySelector('#scrSetup .top-row'), main = document.querySelector('.setup-main');
     if (hero && row && main) { if (wide) { if (hero.parentNode !== row) row.insertBefore(hero, row.querySelector('.js-sound')); } else if (hero.parentNode !== main) main.prepend(hero); }
+    // 창이 낮은 PC(높이 680 미만): 무대 띠 대신 용도 탭을 제목 옆에 놓아, 아래 칸들이 쓸 높이를 넉넉히 남깁니다
+    const low = wide && H / uS < 680, uses = document.getElementById('uses'), top = document.querySelector('#scrSetup .top');
+    root.classList.toggle('low', low);
+    if (uses && row && top) { if (low) { if (uses.parentNode !== row) row.insertBefore(uses, row.querySelector('.js-sound')); } else if (uses.parentNode === row) top.after(uses); }
     if (u > 1) { st.setProperty('--u', u); st.setProperty('--vw', W / u / 100 + 'px'); st.setProperty('--vh', H / u / 100 + 'px'); }
     else { st.removeProperty('--u'); st.removeProperty('--vw'); st.removeProperty('--vh'); }
   }
@@ -993,6 +1262,9 @@ const S = {
   count: store.get('count', 1),
   bo: store.get('bo', 1),
   sound: store.get('sound', true),
+  music: store.get('music', true),           // 배경 음악 (효과음을 켠 상태에서만 납니다)
+  use: store.get('use', 'game'),             // 무엇을 뽑나요: pick 발표, game 게임, seat 자리, group 모둠, quiz 퀴즈
+  short: store.get('short', false),          // 게임 뽑기를 짧게 (수업 중에 쓰기 좋게 절반쯤)
   lists: store.get('lists', []),
   excluded: []
 };
@@ -1133,7 +1405,8 @@ function activeNames() {
 }
 const curMode = () => S.game === 'tug' ? 'tug' : S.mode[S.game];
 
-function renderSound() { $$('.js-sound').forEach(b => { b.textContent = S.sound ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(S.sound)); }); }
+const soundName = () => S.sound ? (S.music ? '음악 + 효과음' : '효과음만') : '끔';
+function renderSound() { $$('.js-sound').forEach(b => { b.textContent = S.sound ? '🔊' : '🔇'; b.classList.toggle('mus', S.sound && S.music); b.setAttribute('aria-pressed', String(S.sound)); b.setAttribute('aria-label', `소리: ${soundName()}. 누르면 바뀝니다`); }); }
 function renderSaved() {
   $('#saved').innerHTML = S.lists.map((l, i) => `<span class="saved-chip"><button type="button" data-load="${i}">${esc(l.name)}</button><button type="button" class="del" data-del="${i}" aria-label="${esc(l.name)} 명단 지우기">×</button></span>`).join('');
 }
@@ -1167,6 +1440,7 @@ function renderTeams() {
 }
 function setTeams(fn) { const names = activeNames(), t = {}; names.forEach((nm, i) => { t[nm] = fn(nm, i, names.length); }); S.teams = t; store.set('teams', t); renderTeams(); refresh(); }
 function refresh() {
+  if (S.use !== 'game') { Uses.refresh(); return; }   // 발표·자리·모둠·퀴즈는 uses.js에서
   const all = parseNames(S.text), names = activeNames(), n = names.length, mode = curMode();
   $('#cnt').textContent = n + '명';
   const exShown = S.excluded.filter(x => all.includes(x));
@@ -1192,11 +1466,12 @@ function refresh() {
     hint = teamBad ? '두 팀에 한 명 이상씩 넣어 주세요.' : `청팀 ${c[0]}명 대 홍팀 ${c[1]}명으로 줄다리기를 합니다.`;
   } else hint = `${n}명을 두 팀으로 무작위로 나눠 줄다리기를 합니다.`;
   if (all.length - S.excluded.length > MAXN) hint += ` (한 번에 ${MAXN}명까지 참가합니다.)`;
+  if (S.short && n >= 2) hint += ' (짧게)';
   $('#hint').textContent = hint;
   $('#btnStart').disabled = n < 2 || teamBad;
   if (S.game === 'tug' && S.teamMode === 'manual') renderTeams();
 }
-function saveSettings() { store.set('game', S.game); store.set('mode', S.mode); store.set('count', S.count); store.set('bo', S.bo); store.set('teamMode', S.teamMode); }
+function saveSettings() { store.set('short', S.short); store.set('game', S.game); store.set('mode', S.mode); store.set('count', S.count); store.set('bo', S.bo); store.set('teamMode', S.teamMode); }
 
 ta.value = S.text;
 ta.addEventListener('input', () => { S.text = ta.value; store.set('text', S.text); refresh(); });
@@ -1218,7 +1493,11 @@ $('#btnMinus').addEventListener('click', () => { S.count--; refresh(); saveSetti
 $('#btnPlus').addEventListener('click', () => { S.count++; refresh(); saveSettings(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.js-sound'); if (!b) return;
-  S.sound = !S.sound; store.set('sound', S.sound); renderSound(); if (S.sound) { Snd.ensure(); Snd.play('goal'); }
+  // 누를 때마다: 음악 + 효과음 → 효과음만 → 끔 → 다시 처음으로
+  if (S.sound && S.music) S.music = false; else if (S.sound) S.sound = false; else { S.sound = true; S.music = true; }
+  store.set('sound', S.sound); store.set('music', S.music); renderSound(); toast('소리: ' + soundName());
+  if (S.sound) { Snd.ensure(); Snd.play('goal'); }
+  Music.sync();
 });
 const setText = t => { S.text = t; ta.value = t; store.set('text', t); S.excluded = []; refresh(); };
 
@@ -1231,6 +1510,18 @@ $('#btnFill').addEventListener('click', () => {
       const v = Math.round(Number($('input', b).value));
       if (!(v >= 2 && v <= MAXN)) { toast(`2부터 ${MAXN}까지 입력해 주세요`); return false; }
       setText(Array.from({ length: v }, (_, i) => `${i + 1}번`).join('\n'));
+    }
+  });
+});
+$('#btnFillTeam').addEventListener('click', () => {
+  const had = parseNames(S.text).length > 0;
+  sheet({
+    title: '모둠 이름으로 채우기', ok: '채우기',
+    body: `<p>${had ? '지금 적힌 명단을 지우고 ' : ''}1모둠부터 입력한 모둠까지 채웁니다. 모둠 대항 경기나 퀴즈 경주에 쓰세요.</p><input type="number" inputmode="numeric" min="2" max="12" value="6" aria-label="모둠 수">`,
+    onOk(b) {
+      const v = Math.round(Number($('input', b).value));
+      if (!(v >= 2 && v <= 12)) { toast('2부터 12까지 입력해 주세요'); return false; }
+      setText(Array.from({ length: v }, (_, i) => `${i + 1}모둠`).join('\n'));
     }
   });
 });
@@ -1260,11 +1551,13 @@ $('#saved').addEventListener('click', e => {
   }
 });
 $('#excluded').addEventListener('click', e => { if (e.target.id === 'btnRestore') { S.excluded = []; refresh(); } });
-$('#btnStart').addEventListener('click', () => begin());
+$('#btnStart').addEventListener('click', () => S.use === 'game' ? begin() : Uses.start());
+$('#chkShort').checked = S.short;
+$('#chkShort').addEventListener('change', e => { S.short = e.target.checked; saveSettings(); refresh(); });
 
 /* ───────── 경기 진행 틀 ───────── */
 const G = { active: false, frame: null, runNo: 0, cleanup: [], last: null };
-function setScreen(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); UI.fit(); }
+function setScreen(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)); UI.fit(); Music.screen(id); }
 
 const Cast = {
   until: 0, pri: -1, last: 0,
@@ -1314,8 +1607,10 @@ async function begin(opt = {}) {
     seed, shared: sh,
     game, mode: game === 'tug' ? 'tug' : sh ? sh.mode : S.mode[game], count: clamp((sh ? sh.count : S.count) | 0, 1, n - 1), bo: sh ? sh.bo : S.bo,
     entrants: names.map((name, i) => ({ id: i, name, ch: avs[i % avs.length], ava: Chars.html(avs[i % avs.length]) })), teams: opt.teams || null,
-    flat: /[?&]flat=1/.test(location.search)
+    flat: /[?&]flat=1/.test(location.search),
+    short: !!(sh ? sh.short : S.short)
   };
+  SHORT = ctx.short;
   // 줄다리기 팀을 직접 정한 경우(같이 보기 링크에 담겨 온 팀 포함)
   const pickTeam = sh ? (sh.teams ? (e, i) => sh.teams[i] : null) : !opt.teams && game === 'tug' && S.teamMode === 'manual' ? (e, i) => teamOf(e.name, i) : null;
   if (game === 'tug' && pickTeam) {
@@ -1335,13 +1630,13 @@ async function begin(opt = {}) {
     return;
   }
   if (my !== G.runNo) return;
-  endRun();
+  endRun(); Music.stop(.3);
   showResult(ctx, res);
 }
 
 $('#btnQuit').addEventListener('click', () => { G.runNo++; Clock.cancel(); endRun(); if (Share.cur) Share.join(Share.cur); else { setScreen('scrSetup'); refresh(); } });
 $('#btnSpeed').addEventListener('click', e => { Clock.speed = Clock.speed === 2 ? 1 : 2; e.currentTarget.setAttribute('aria-pressed', String(Clock.speed === 2)); });
-$('#btnSkip').addEventListener('click', () => { if (!G.active) return; Clock.skip = true; Clock.flush(); });
+$('#btnSkip').addEventListener('click', () => { if (!G.active) return; Clock.skip = true; Music.stop(.08); Clock.flush(); });
 
 let lastT = 0;
 function loop(t) {
@@ -1352,6 +1647,228 @@ function loop(t) {
   if (G.frame) G.frame(dt / 1000 * Clock.speed);
 }
 requestAnimationFrame(loop);
+
+/* ═════════ 배경 음악 ═════════
+   음악 파일 없이, 브라우저의 소리 합성기(Web Audio)로 그때그때 연주합니다. 곡은 아래 SONGS에 악보처럼 적혀 있습니다.
+   · 한 마디는 16칸(16분음표)입니다. 북과 반주는 16글자 문자열로, 가락은 8분음표 8칸을 띄어 쓴 문자열로 적습니다.
+   · 음악은 뽑기 결과에 영향을 주지 않습니다. 씨앗 난수와 경기 시계를 쓰지 않고, 소리 장치의 시계만 따라갑니다.
+   쓰는 법: Music.play('race')  Music.stop()  Music.tempo(1.2)  Music.soft(true) */
+
+/* 곡 적는 법
+   ch  마디마다 화음 (C, Am, Bb …)
+   k 큰북  s 손뼉  h 하이햇(o는 길게)  t 딱딱이(x 높은 소리, y 낮은 소리)  tm 북(x 낮은 북, y 높은 북)
+   b  베이스: 1 뿌리음, 3, 5, 8(한 옥타브 위), . 쉼
+   a  반주: 화음의 몇 번째 음인지 (0 뿌리, 1, 2, 3은 한 옥타브 위 뿌리)   st 화음을 한꺼번에 짧게
+   m  가락: 음이름, -는 앞 음을 이어서, .는 쉼
+   문자열 하나만 적으면 모든 마디에 쓰고, 배열로 적으면 마디마다 돌아가며 씁니다. */
+const SONGS = {
+  // 준비 화면: 잔잔하고 경쾌한 대기 음악
+  lobby: { bpm: 104, vol: .41, lead: 'bell', arp: 'pluck', pad: 1,
+    ch: 'C Am F G C Am Dm G',
+    k: 'x.......x.......', t: '....y.......y...', h: '..x...x...x...x.',
+    b: '1.....1.5.....5.', a: '0.1.2.1.3.2.1.2.',
+    m: ['E5 . G5 . C6 - . .', 'A5 . G5 . E5 - . .', 'F5 . A5 . C6 - A5 .', 'B5 - G5 . D5 - . .',
+        'E5 . G5 . C6 - . .', 'E6 . C6 . A5 - . .', 'F5 . A5 . D6 - C6 .', 'B5 - . . G5 - . .'] },
+  // 달리기: 빠른 응원가
+  race: { bpm: 150, vol: .45, speedy: 1, lead: 'chip', arp: 'pluck',
+    ch: 'C G Am F C G F G',
+    k: 'x...x...x...x...', s: '....x.......x...', h: ['x.x.x.x.x.x.x.x.', 'x.x.x.x.x.x.x.o.'],
+    b: '1.8.1.8.1.8.1.8.', a: '0.2.3.2.1.2.3.2.',
+    m: ['E5 G5 C6 G5 E5 G5 C6 .', 'D5 G5 B5 G5 D6 - B5 .', 'C5 E5 A5 E5 C6 - A5 .', 'A5 C6 F6 C6 A5 - G5 .',
+        'E6 - C6 G5 E6 - C6 .', 'D6 - B5 G5 D6 - B5 .', 'C6 A5 F5 A5 C6 A5 F6 .', 'G5 B5 D6 B5 G6 - - .'] },
+  // 무궁화 꽃이 피었습니다: 살금살금 걷는 느낌
+  mugung: { bpm: 100, vol: .77, kv: .7, bv: .45, av: .4, speedy: 1, lead: 'pizz', arp: 'pizz',
+    ch: 'Am Am Dm E Am Am Dm E',
+    k: 'x.......x.......', t: ['....x.......x...', '....x.......x.x.'],
+    b: ['1...3...5...3...', '1...3...5...3...', '1...3...5...3...', '1...3...5...8...'], a: '..0...2...1...2.',
+    m: ['A4 . C5 . E5 . D#5 E5', 'A4 . C5 . E5 . . .', 'D5 . F5 . A5 . G#5 A5', 'E5 . G#5 . B5 . . .',
+        'A5 . E5 . C5 . B4 C5', 'A4 . . . E5 . . .', 'F5 . D5 . A4 . D5 .', 'E5 . D5 . B4 . G#4 .'] },
+  // 술래가 살펴보는 동안: 두근두근 소리와 시계 소리만
+  hold: { bpm: 68, vol: .51, kv: .8, ch: 'Am', tm: 'x..y............', t: 'x...y...x...y...' },
+  // 달고나: 조마조마한 똑딱 소리와 오르골
+  dalgona: { bpm: 112, vol: .53, av: .8, speedy: 1, lead: 'bell', arp: 'bell',
+    ch: 'Dm Dm Gm A Dm Bb Gm A',
+    k: 'x...............', t: 'x.y.x.y.x.y.x.y.',
+    b: '1.......5.......', a: '0.1.2.1.0.1.2.1.',
+    m: ['D5 . . F5 . . A5 .', 'D6 . . A5 . . F5 .', 'G5 . . Bb5 . . D6 .', 'C#6 . . A5 . . E5 .',
+        'F5 . . A5 . . D6 .', 'F6 . . D6 . . Bb5 .', 'G5 . Bb5 . D6 . G6 .', 'E6 . C#6 . A5 . . .'] },
+  // 징검다리: 밤 분위기의 통통 튀는 가락
+  bridge: { bpm: 116, vol: .45, av: .4, bv: .8, speedy: 1, lead: 'marimba', arp: 'marimba', pad: 1,
+    ch: 'F Dm Bb C F Dm Gm C',
+    k: 'x.....x...x.....', t: '....y.......y...', h: '..x...x...x...x.',
+    b: '1..1..5...1.5...', a: '0..2..1.0..2.1..',
+    m: ['C5 . F5 . A5 . C6 .', 'D6 . A5 . F5 . D5 .', 'D5 . F5 . Bb5 . D6 .', 'E6 . C6 . G5 - . .',
+        'A5 C6 . A5 F5 . C5 .', 'F5 A5 . F5 D5 . A4 .', 'G5 Bb5 . G5 D6 . Bb5 .', 'C6 . E6 . G6 - . .'] },
+  // 줄다리기: 북소리 중심의 힘찬 응원
+  tug: { bpm: 126, vol: .65, kv: .85, speedy: 1, lead: 'brass',
+    ch: 'G G C D G G C D',
+    k: 'x..x..x.x..x..x.', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.',
+    tm: ['................', '................', '................', '............x.yy', '................', '................', '................', '........x.x.y.yy'],
+    b: '1.1.1.1.1.1.1.1.', st: ['....x.......x...', '....x.......x.x.'],
+    m: ['G5 - G5 - B5 - D6 -', 'D6 - B5 - G5 - - .', 'E5 - E5 - G5 - C6 -', 'A5 - F#5 - D5 - - .',
+        'G5 - B5 - D6 - G6 -', 'D6 - B5 - D6 - - .', 'E6 - C6 - G5 - E5 -', 'F#5 - A5 - D6 - - .'] },
+  // 의자 뺏기: 쿵짝쿵짝 신나는 음악 (멈추는 순간 뚝 끊깁니다)
+  chairs: { bpm: 138, vol: .5, speedy: 1, lead: 'chip',
+    ch: 'F Bb C F F Bb C F',
+    k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.',
+    b: '1...5...1...5...', st: '..x...x...x...x.',
+    m: ['C5 F5 A5 F5 C6 A5 F5 A5', 'D5 F5 Bb5 F5 D6 Bb5 F5 Bb5', 'E5 G5 C6 G5 E6 C6 G5 Bb5', 'A5 F5 C5 F5 A5 - . .',
+        'A5 A5 C6 A5 F5 F5 A5 F5', 'Bb5 Bb5 D6 Bb5 F5 F5 Bb5 F5', 'G5 C6 E6 C6 G5 E5 G5 E5', 'F5 A5 C6 A5 F5 - . .'] },
+  // 발표 뽑기: 조명이 도는 동안의 두구두구 북소리
+  pick: { bpm: 132, vol: .5, lead: 'pluck', arp: 'pluck',
+    ch: 'Am F G E', k: 'x...x...x...x...', s: 'xxxxxxxxxxxxxxxx', b: '1.1.1.1.1.1.1.1.', a: '0.1.2.3.0.1.2.3.' },
+  // 자리 뽑기 · 모둠 뽑기: 이사 가는 날 같은 씩씩한 행진곡
+  seat: { bpm: 120, vol: .4, lead: 'chip', arp: 'pluck',
+    ch: 'C F C G C F G C',
+    k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.',
+    b: '1...5...1...5...', a: '0.2.1.2.0.2.1.2.',
+    m: ['C5 E5 G5 E5 C6 - G5 .', 'A5 F5 A5 C6 A5 - F5 .', 'G5 E5 C5 E5 G5 - E5 .', 'D5 G5 B5 G5 D6 - - .',
+        'E5 G5 C6 G5 E6 - C6 .', 'F5 A5 C6 A5 F6 - C6 .', 'B5 G5 D5 G5 B5 D6 G6 .', 'C6 - G5 E5 C6 - - .'] },
+  // 결과 화면: 짧은 축하 음악
+  result: { bpm: 124, vol: .36, lead: 'chip', arp: 'pluck',
+    ch: 'C F G C Am F G C',
+    k: 'x...x...x...x...', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.',
+    b: '1.1.8.1.1.1.8.1.', a: '0.2.3.2.0.2.3.2.',
+    m: ['C6 - G5 E5 G5 - C6 .', 'A5 - F5 C5 F5 - A5 .', 'B5 - G5 D5 G5 B5 D6 .', 'C6 - - . E6 - C6 .',
+        'E6 - C6 A5 C6 - E6 .', 'F6 - C6 A5 C6 - F6 .', 'D6 E6 F6 G6 - - B5 .', 'C6 - - - . . . .'] }
+};
+
+const M_SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const mAcc = x => x === '#' ? 1 : x === 'b' ? -1 : 0;
+const mHz = (semi, oct) => 440 * Math.pow(2, (semi - 9 + (oct - 4) * 12) / 12);             // 도=0 … 시=11, 가온 옥타브=4
+const mNote = n => { const m = /^([A-G])([#b]?)(\d)$/.exec(n); return mHz(M_SEMI[m[1]] + mAcc(m[2]), +m[3]); };
+function mPrep(name) {   // 적어 둔 곡을 연주하기 좋게 한 번만 풀어 둡니다
+  const sg = SONGS[name]; if (sg.C) return sg;
+  sg.C = sg.ch.split(' ').map(c => { const m = /^([A-G])([#b]?)(m?)$/.exec(c), r = M_SEMI[m[1]] + mAcc(m[2]); return { r, t: [0, m[3] ? 3 : 4, 7, 12] }; });
+  sg.M = (sg.m || []).map(bar => {   // 마디마다: [시작 칸, 주파수, 길이(칸)]
+    const ev = []; bar.split(' ').forEach((tok, i) => { if (tok === '-') { if (ev.length) ev[ev.length - 1][2] += 2; } else if (tok !== '.') ev.push([i * 2, mNote(tok), 2]); });
+    return ev;
+  });
+  return sg;
+}
+
+/* 악기: c 소리 장치, d 나갈 곳, t 시작 시각, len 길이(초), v 크기 */
+const mNoise = new WeakMap();
+function mNoiseOf(c) { let b = mNoise.get(c); if (!b) { b = c.createBuffer(1, c.sampleRate, c.sampleRate); const a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; mNoise.set(c, b); } return b; }
+function mEnv(c, d, t, len, v, a, hold) {   // 음 하나의 크기 변화: a초 만에 커졌다가 서서히 줄어듭니다 (hold면 끝까지 유지)
+  const g = c.createGain(); g.gain.value = 0; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a);   // 시작 전에는 0: 안 그러면 첫 표본 하나가 큰 소리로 새어 '딱' 소리가 납니다
+  if (hold) { g.gain.setValueAtTime(v, Math.max(t + a, t + len - .05)); g.gain.linearRampToValueAtTime(.0001, t + len); } else g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  g.connect(d); return g;
+}
+function mTone(c, d, type, f, t, len, v, a = .005, hold = false, f2 = 0) {
+  const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len * .45);
+  o.connect(mEnv(c, d, t, len, v, a, hold)); o.start(t); o.stop(t + len + .03);
+}
+function mHit(c, d, kind, freq, t, len, v, q = .7) {   // 잡음으로 만드는 타악기
+  const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = mNoiseOf(c); f.type = kind; f.frequency.value = freq; f.Q.value = q;
+  s.connect(f); f.connect(mEnv(c, d, t, len, v, .001)); s.start(t, Math.random() * .6); s.stop(t + len + .03);
+}
+const M_INS = {
+  chip: (c, d, w, f, t, len, v) => { mTone(c, d, 'triangle', f, t, len, v * .6, .008, true); mTone(c, w, 'square', f, t, len, v * .2, .008, true); },
+  bell: (c, d, w, f, t, len, v) => { mTone(c, d, 'sine', f, t, Math.max(.5, len), v); mTone(c, d, 'sine', f * 3, t, .12, v * .2); },
+  pizz: (c, d, w, f, t, len, v) => { mTone(c, d, 'triangle', f, t, .17, v * 1.3); mTone(c, d, 'sine', f * 2, t, .07, v * .4); },
+  marimba: (c, d, w, f, t, len, v) => { mTone(c, d, 'sine', f, t, .32, v * 1.3); mTone(c, d, 'sine', f * 4, t, .05, v * .3); },
+  brass: (c, d, w, f, t, len, v) => { mTone(c, w, 'sawtooth', f, t, len, v * .5, .02, true); mTone(c, w, 'sawtooth', f * 1.006, t, len, v * .3, .02, true); },
+  pluck: (c, d, w, f, t, len, v) => mTone(c, d, 'triangle', f, t, .2, v)
+};
+
+function mStep(c, I, n, t, L) {   // n번째 칸(16분음표)의 소리를 t 시각에 예약합니다. L은 한 칸의 길이(초)
+  const sg = I.song, bar = Math.floor(n / 16) % sg.C.length, s = n % 16, ch = sg.C[bar], d = I.out, w = I.warm, V = sg.vol, KV = sg.kv || 1, BV = sg.bv || 1, AV = sg.av || 1;   // kv 북, bv 베이스, av 반주의 크기 배율
+  const at = p => { const x = Array.isArray(p) ? p[bar % p.length] : p; return x ? x[s] : '.'; };
+  let x;
+  if ((x = at(sg.k)) !== '.') { mTone(c, d, 'sine', 150, t, .22, .3 * V * KV, .002, false, 48); mTone(c, d, 'triangle', 300, t, .035, .16 * V, .001); }
+  if (at(sg.s) !== '.') { mHit(c, d, 'bandpass', 1300, t, .15, .42 * V, .9); mHit(c, d, 'highpass', 5000, t, .05, .1 * V); }
+  if ((x = at(sg.h)) !== '.') mHit(c, d, 'highpass', 7200, t, x === 'o' ? .14 : .035, .12 * V);
+  if ((x = at(sg.t)) !== '.') { const f = x === 'y' ? 760 : 1080; mTone(c, d, 'sine', f, t, .05, .12 * V, .001); mTone(c, d, 'triangle', f * 2.4, t, .02, .04 * V, .001); }
+  if ((x = at(sg.tm)) !== '.') { mTone(c, d, 'sine', x === 'y' ? 190 : 130, t, .26, .3 * V * KV, .003, false, x === 'y' ? 120 : 82); mTone(c, d, 'triangle', x === 'y' ? 380 : 260, t, .05, .1 * V, .002); }
+  if ((x = at(sg.b)) !== '.') {
+    const f = mHz(ch.r + (x === '3' ? ch.t[1] : x === '5' ? 7 : x === '8' ? 12 : 0), ch.r < 4 ? 3 : 2), len = Math.max(.14, L * 1.8);
+    mTone(c, d, 'triangle', f, t, len, .2 * V * BV, .006); mTone(c, d, 'sine', f * 2, t, len * .7, .1 * V * BV, .006);
+  }
+  if ((x = at(sg.a)) !== '.') M_INS[sg.arp || 'pluck'](c, d, w, mHz(ch.r + ch.t[+x], ch.r >= 7 ? 3 : 4), t, L * 2, .1 * V * AV);
+  if (at(sg.st) !== '.') for (let i = 0; i < 3; i++) mTone(c, w, 'sawtooth', mHz(ch.r + ch.t[i], ch.r >= 7 ? 3 : 4), t, .15, .075 * V * AV, .004);
+  if (sg.pad && s === 0) for (let i = 0; i < 3; i++) mTone(c, d, 'sine', mHz(ch.r + ch.t[i], ch.r >= 7 ? 3 : 4), t, L * 16, .028 * V, .3, true);
+  const M = sg.M[bar % (sg.M.length || 1)];
+  if (M) for (const e of M) if (e[0] === s) M_INS[sg.lead || 'chip'](c, d, w, e[1], t, e[2] * L * .92, .1 * V);
+}
+function mVoice(c, dest) {   // 곡 하나가 쓰는 길: 따뜻하게 거르는 길(warm)과 그대로 나가는 길(out)
+  const out = c.createGain(), warm = c.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 2400; warm.connect(out); out.connect(dest);
+  return { out, warm };
+}
+
+const Music = {
+  vol: .5,            // 음악 전체 크기. 곡마다의 vol은 귀에 들리는 크기가 효과음보다 2~7dB 작도록 재서 맞춘 값입니다(test/audio_level.py)
+  want: null,         // 지금 나와야 하는 곡 { name, o }
+  cur: null,          // 연주 중인 곡
+  pos: {}, bus: null, lp: null, timer: 0, isSoft: false,
+  ok() { return S.sound && S.music && !document.hidden && !Clock.skip; },
+  /* name 곡을 틉니다. o.cont 지난번에 멈춘 마디부터, o.restart 처음부터 다시, o.fade 앞 곡이 사라지는 시간(초),
+     o.delay 몇 초 뒤부터, o.loops 몇 바퀴만, o.rate 빠르기 배율 */
+  play(name, o = {}) { this.want = { name, o }; this.sync(); },
+  stop(fade = .3) { this.want = null; this.halt(fade); },
+  tempo(x) { if (this.cur) this.cur.rate = x; if (this.want) this.want.o.rate = x; },
+  soft(on) {          // 느린 화면: 소리를 먹먹하고 느리게
+    on = !!on; if (on === this.isSoft) return; this.isSoft = on;
+    if (!this.lp) return; const t = this.lp.context.currentTime;
+    this.lp.frequency.setTargetAtTime(on ? 650 : 18000, t, .08); this.bus.gain.setTargetAtTime(on ? this.vol * .8 : this.vol, t, .08);
+  },
+  chain(c) {
+    if (this.bus && this.bus.context === c) return this.bus;
+    this.bus = c.createGain(); this.bus.gain.value = this.vol; this.lp = c.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 18000;
+    this.bus.connect(this.lp); this.lp.connect(c.destination); return this.bus;
+  },
+  sync() {            // 지금 상태(소리 설정, 화면이 보이는지, 건너뛰는 중인지)에 맞춰 음악을 켜거나 끕니다
+    const w = this.want;
+    if (!w || !this.ok()) { this.halt(.12); return; }
+    if (this.cur && this.cur.name === w.name && !w.o.restart) { if (w.o.rate) this.cur.rate = w.o.rate; return; }
+    const c = Snd.ensure(); if (!c) return;
+    if (c.state !== 'running') { c.resume().then(() => { if (c.state === 'running') this.sync(); }).catch(() => {}); return; }   // 화면을 한 번 누른 뒤에야 소리를 낼 수 있습니다
+    const o = w.o; w.o = Object.assign({}, o, { restart: false });
+    this.halt(o.fade != null ? o.fade : .25);
+    const song = mPrep(w.name), v = mVoice(c, this.chain(c)), now = c.currentTime, bar = o.cont ? (this.pos[w.name] || 0) % song.C.length : 0;
+    v.out.gain.setValueAtTime(.0001, now); v.out.gain.linearRampToValueAtTime(1, now + .05);
+    this.soft(false);
+    this.cur = { name: w.name, song, out: v.out, warm: v.warm, n: bar * 16, n0: bar * 16, next: now + .06 + (o.delay || 0), rate: o.rate || 1, loops: o.loops || 0 };
+    if (!this.timer) this.timer = setInterval(() => this.tick(), 50);
+    this.tick();
+  },
+  halt(fade = .25) {  // 연주 중인 곡을 fade초에 걸쳐 끕니다 (무엇을 틀어야 하는지는 그대로 기억)
+    const I = this.cur; if (!I) return; this.cur = null;
+    if (this.timer) { clearInterval(this.timer); this.timer = 0; }
+    this.pos[I.name] = Math.ceil(I.n / 16);
+    try {
+      const t = I.out.context.currentTime, g = I.out.gain; fade = Math.max(.02, fade);
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.0001, t + fade);
+      setTimeout(() => { try { I.out.disconnect(); I.warm.disconnect(); } catch (e) {} }, (fade + .7) * 1000);
+    } catch (e) {}
+  },
+  tick() {            // 0.3초 앞까지의 음을 미리 예약해 둡니다
+    const I = this.cur; if (!I) return;
+    const c = I.out.context, now = c.currentTime, sg = I.song;
+    if (I.next < now - .15) I.next = now + .05;    // 화면이 멈췄다 돌아오면 밀린 음을 한꺼번에 내지 않고 지금부터 다시
+    for (let g = 0; I.next < now + .3 && g < 48; g++) {
+      if (I.loops && I.n - I.n0 >= I.loops * sg.C.length * 16) { this.want = null; this.halt(1.5); return; }
+      const L = 15 / sg.bpm / (I.rate * (sg.speedy && Clock.speed === 2 ? 1.4 : 1) * (this.isSoft ? .6 : 1));   // 한 칸 길이 = 60초 ÷ 빠르기 ÷ 4
+      mStep(c, I, I.n, I.next, L); I.n++; I.next += L;
+    }
+  },
+  screen(id) {        // 화면이 바뀔 때: 준비·대기 화면에서는 대기 음악, 경기 화면에서는 각 종목이 알아서 틉니다
+    if (id === 'scrSetup' || id === 'scrJoin') this.play('lobby', { cont: true, fade: .4, delay: .35 });
+    else if (id === 'scrGame' || id === 'scrTool') this.stop(.3);   // 도구 화면(발표·자리·모둠·퀴즈)도 필요한 순간에만 틉니다
+  },
+  /* 점검용: 곡을 소리 장치 없이 계산으로만 연주해 돌려줍니다 (음량·음정 검사에 씁니다) */
+  render(name, sec = 8, rate = 1) {
+    const c = new OfflineAudioContext(1, Math.ceil(44100 * sec), 44100), bus = c.createGain(); bus.gain.value = this.vol; bus.connect(c.destination);
+    const song = mPrep(name), v = mVoice(c, bus), I = { song, out: v.out, warm: v.warm };
+    for (let t = .05, n = 0; t < sec; n++) { const L = 15 / song.bpm / rate; mStep(c, I, n, t, L); t += L; }
+    return c.startRendering();
+  }
+};
+// 브라우저는 화면을 한 번 누르기 전에는 소리를 내지 못하게 합니다. 처음 누르는 순간 대기 음악을 시작합니다.
+['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (Music.want && !Music.cur) Music.sync(); }, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => Music.sync());   // 다른 탭으로 가면 멈추고, 돌아오면 다시
+Music.want = { name: 'lobby', o: { delay: .35 } };   // 조금 뜸을 들여서, 처음 누른 것이 '경기 시작'이면 대기 음악이 잠깐 새어 나오지 않게
+if (/[?&]audiotest=1/.test(location.search)) window.__audio = { Music, Snd, SONGS, S, Clock, tools: () => ({ TS, makeRng, pickPlan, pickApply, pickDraw, seatEmpties, nameLen, seatPlan, seatSolve, seatUnits, groupSolve }) };   // 점검용
 
 /* ═════════ 그림 재료 ═════════
    캐릭터: 지금은 코드로 그린 임시 캐릭터 36명(12동물 × 3의상)입니다.
@@ -2402,15 +2919,16 @@ async function playRace3D(ctx) {
       if (race.S.over) done();
     }
     if (!Clock.skip) { view.update(d * view.scale, d); view.render(); }
+    if (phase === 'race') Music.soft(view.scale < .9);   // 느린 화면에서는 음악도 느리고 먹먹하게
   };
 
   stat(`골인 0/${n}`);
   Cast.say(mode === 'bottom' ? '🏁 늦게 들어올수록 뽑힙니다. 선수 입장!' : '🏁 선수들이 출발선에 섰습니다!', 3);
   await Clock.sleep(1300);
-  await countdown();
+  await countdown(); Music.play('race');
   phase = 'race'; view.go(); Cast.say('🏁 출발했습니다! 누가 앞서 나갈까요?', 1);
   await overP;
-  Snd.play('whistle'); Cast.say('🏁 경기 종료!', 3);
+  phase = 'end'; Music.stop(.5); Snd.play('whistle'); Cast.say('🏁 경기 종료!', 3);
   const res = race.result();
   view.win(res.pickRunners.length ? res.pickRunners : [res.order[0]], mode === 'bottom');
   if (mode !== 'bottom') Snd.play('finish');
@@ -2577,7 +3095,7 @@ async function gameMugung(arena, alive, quota, hud, info) {
   const T = clamp(Math.round(Math.sqrt(quota)), 2, 5);   // 예정된 돌아보기 횟수
   let q = quota, turn = 0, cloaks = 0;
 
-  view.shot('wide');
+  view.shot('wide'); Music.play('mugung');
   await hud.card(info.round, info.total, '무궁화 꽃이 피었습니다', '술래가 돌아볼 때 움직이면 탈락!', alive.length, alive.length - quota);
   Cast.say(`🦉 술래가 등을 돌리면 달리고, 돌아보면 멈춥니다. ${alive.length}명 출발!`, 3);
   await Clock.sleep(1500);
@@ -2596,6 +3114,7 @@ async function gameMugung(arena, alive, quota, hud, info) {
     // 구호에 맞춰 달리기
     const frac = turn < T ? (turn + 1) / T * .93 : 1, dur = clamp(2.9 - turn * .28, 1.5, 2.9) * rnd(.85, 1.15);
     view.owl.target = 0; view.chant.innerHTML = ''; view.chant.className = 'chant'; view.shot('run');
+    Music.play('mugung', { cont: true, fade: .05, rate: 1 + Math.min(turn, 5) * .05 });   // 달릴 때만 살금살금 음악, 판이 거듭될수록 조금씩 빠르게
     for (const v of A) { v.state = 'run'; v.tx = turn < T ? Math.min(L - 1.2, Math.max(v.x + 1, L * frac + rnd(-1.6, .8))) : Math.min(L - .7, v.x + rnd(.4, 1)); v.speed = (v.tx - v.x) / dur * rnd(1, 1.25); }
     if (turn === 0) Cast.say('🌸 무궁화 꽃이…', 2);
     else Cast.say(pick([`🏃 ${A.length}명이 다시 달립니다!`, '🏃 조심조심, 그래도 빠르게!', `🏃 도착선까지 ${Math.max(1, Math.round(L * (1 - frac)))}걸음쯤 남았습니다`, '🌸 무궁화 꽃이…']), 2);
@@ -2608,7 +3127,7 @@ async function gameMugung(arena, alive, quota, hud, info) {
     }
     // 휙! 돌아봄
     for (const v of A) { v.state = 'freeze'; v.tx = v.x; }
-    view.owl.target = 1; view.chant.classList.add('stop'); view.shot('owl'); Snd.play('warp'); buzz(40);
+    view.owl.target = 1; view.chant.classList.add('stop'); view.shot('owl'); Music.play('hold', { fade: .04 }); Snd.play('warp'); buzz(40);   // 돌아보면 음악이 뚝, 두근두근 소리만
     Cast.say(pick(['🦉 휙! 술래가 돌아봤습니다!', '🦉 멈춰! 술래가 돌아봅니다', '🦉 휙!']), 3);
     await Clock.sleep(750);
     // 살펴보기: 누가 움직였나
@@ -2645,7 +3164,7 @@ async function gameMugung(arena, alive, quota, hud, info) {
   const A = view.active();
   view.owl.target = 0; view.chant.innerHTML = ''; view.shot('goal');
   for (const v of A) { v.state = 'run'; v.tx = L + 1.4 + rnd(1.8); v.speed = rnd(7, 9); v.zone = true; }
-  Snd.play('finish'); Cast.say(`🎉 ${A.length}명 통과! ${names(A)}`, 3);
+  Music.stop(.3); Snd.play('finish'); Cast.say(`🎉 ${A.length}명 통과! ${names(A)}`, 3);
   await Clock.sleep(900);
   for (const v of A) { v.state = 'pass'; view.confetti(v.x, 3, v.z, Math.max(10, Math.round(60 / A.length))); }
   await Clock.sleep(2200);
@@ -2663,7 +3182,8 @@ function survPlan(n, target, rng) {
   const only = new URLSearchParams(location.search).get('only'), one = { mugung: games[0], dalgona: games[1], bridge: games[2] }[only];
   if (one) return [{ play: one.play, name: one.name, quota: E }];
   const pre = E - final.quota; let use = games;
-  if (pre < 3) { const keep = rng.shuffle([0, 1, 2]).slice(0, pre).sort(); use = keep.map(i => games[i]); }
+  const cap = SHORT ? 1 : 3;   // 짧게 하기면 앞 놀이를 하나만 하고 바로 결승
+  if (pre < cap || SHORT) { const keep = rng.shuffle([0, 1, 2]).slice(0, Math.min(pre, cap)).sort(); use = keep.map(i => games[i]); }
   const W = use.reduce((a, g) => a + g.w, 0), rounds = []; let left = pre;
   use.forEach((g, i) => { const rest = use.length - 1 - i, q = rest ? clamp(Math.round(pre * g.w / W), 1, left - rest) : left; left -= q; rounds.push({ play: g.play, name: g.name, quota: q }); });
   rounds.push(final);
@@ -2750,7 +3270,7 @@ function makeTug(emit, rng) {
     for (const t of T) if (t.modT > 0 && (t.modT -= dt) <= 0) t.mod = 0;
     if ((evT -= dt) <= 0) { event(); evT = rnd(1.6, 2.6); }
     const tired = S.t > 20 ? (S.t - 20) * .03 * (S.x >= 0 ? 1 : -1) : 0;   // 오래 끌면 앞선 쪽으로 기웁니다
-    S.x += (.1 * nz + .2 * (T[1].mod - T[0].mod) + tired) * dt;
+    S.x += (.1 * nz + .2 * (T[1].mod - T[0].mod) + tired) * dt * (SHORT ? 1.8 : 1);   // 짧게 하기면 줄이 더 빨리 움직입니다
     if (Math.abs(S.x) >= 1) { S.x = Math.sign(S.x); S.over = true; }
   }
   let acc = 0;   // 달리기와 마찬가지로 항상 같은 간격으로 계산합니다
@@ -2848,8 +3368,8 @@ async function tugMatch(view, startLine, rng) {
     else { view.fxTeam(i, 'drop', [.6, .8, 1, 1]); view.cam.shake = Math.max(view.cam.shake, .15); Snd.play(d[2]); Cast.say(`${d[0]} ${name}, ${d[1]}`, 1); }
   }, rng);
   view.reset(tug);
-  Cast.say(startLine, 3);
-  await countdown();
+  Cast.say(startLine, 3); Music.stop(.2);
+  await countdown(); Music.play('tug', { restart: true });
   let statusAt = Clock.now;
   await new Promise(res => {
     G.frame = dt => {
@@ -2867,7 +3387,7 @@ async function tugMatch(view, startLine, rng) {
   });
   G.frame = dt => { if (!Clock.skip) { view.update(Math.min(dt, .1)); view.render(); } };
   const w = tug.S.x < 0 ? 0 : 1;
-  view.finish(w); Snd.play('finish'); buzz(120);
+  view.finish(w); Music.stop(.3); Snd.play('finish'); buzz(120);
   return w;
 }
 function tugTeams(members, rng) {   // 무작위로 두 팀. 한 명 많은 쪽도 무작위
@@ -2904,6 +3424,7 @@ async function playTug3D(ctx) {
 async function gameTug(arena, alive, quota, hud, info) {
   const teams = tugTeams(alive.map(p => p.e), info.rng); let view;
   try { view = tugStage(arena, teams); } catch (e) { console.warn(e); throw NO3D; }
+  Music.play('tug');
   await hud.card(info.round, info.total, '줄다리기', '진 편이 물웅덩이에 빠지면 탈락!', alive.length, alive.length - quota);
   const w = await tugMatch(view, alive.length === 2 ? `💪 결승! ${teams[0].mem[0].name} 대 ${teams[1].mem[0].name}` : `💪 결승! 청팀 대 홍팀, ${teams[0].mem.length}명씩 맞붙습니다`, info.rng.fork(1));
   teams[1 - w].mem.map(e => alive.find(p => p.e === e)).forEach(p => info.out(p));
@@ -3005,6 +3526,7 @@ async function gameDalgona(arena, alive, quota, hud, info) {
   const onResize = () => view.resize(); addEventListener('resize', onResize); G.cleanup.push(() => removeEventListener('resize', onResize));
   G.frame = dt => { if (!Clock.skip) { view.update(Math.min(dt, .1)); view.render(); } };
   const V = view.V, m = V.length, names = vs => vs.length <= 3 ? vs.map(v => v.name).join(', ') : `${vs[0].name} 외 ${vs.length - 1}명`;
+  Music.play('dalgona');
   await hud.card(info.round, info.total, '달고나 뽑기', '모양대로 뽑다가 깨지면 탈락!', m, m - quota);
 
   // 행운의 동그라미를 받은 사람은 안전. 나머지 중에서 탈락자를 같은 확률로 정합니다.
@@ -3031,7 +3553,7 @@ async function gameDalgona(arena, alive, quota, hud, info) {
   ev.sort((a, b) => a.t - b.t);
   view.auto = true; view.shot('wide'); view.cutEnd = view.t + 3; Snd.play('go'); Cast.say('🍪 시작! 바늘로 살살 긁어 냅니다', 3);
   let now = 0, okSaid = 0, gone = 0; const t0 = Clock.now;
-  const bar = () => { view.fill.style.width = clamp(100 - (Clock.now - t0) / (D * 10), 0, 100) + '%'; };
+  const bar = () => { const left = clamp(100 - (Clock.now - t0) / (D * 10), 0, 100); view.fill.style.width = left + '%'; Music.tempo(1 + (100 - left) * .0032); };   // 남은 시간이 줄수록 음악이 빨라집니다(끝에서 1.32배)
   const tick = setInterval(bar, 120); G.cleanup.push(() => clearInterval(tick));
   for (const e of ev) {
     if (e.t > now) { await Clock.sleep((e.t - now) * 1000); now = e.t; }
@@ -3050,7 +3572,7 @@ async function gameDalgona(arena, alive, quota, hud, info) {
   }
   if (D > now) await Clock.sleep((D - now) * 1000);
   clearInterval(tick); view.fill.style.width = '0%';
-  view.auto = false; view.shot('wide'); Snd.play('whistle');
+  view.auto = false; view.shot('wide'); Music.stop(.2); Snd.play('whistle');
   const pass = V.filter(v => !v.gone); pass.forEach(v => { view.label(v, v.name); v.zone = true; });
   Cast.say(`🎉 그만! ${pass.length}명 통과${pass.length <= 4 ? ': ' + names(pass) : ''}`, 3);
   for (const v of pass) view.confetti(v.x, 3, v.z, Math.max(6, Math.round(50 / pass.length)));
@@ -3174,6 +3696,7 @@ async function gameBridge(arena, alive, quota, hud, info) {
   const onResize = () => view.resize(); addEventListener('resize', onResize); G.cleanup.push(() => removeEventListener('resize', onResize));
   G.frame = dt => { if (!Clock.skip) { view.update(Math.min(dt, .1)); view.render(); } };
   const V = view.V, m = V.length, len = view.len, names = vs => vs.length <= 3 ? vs.map(v => v.name).join(', ') : `${vs[0].name} 외 ${vs.length - 1}명`;
+  Music.play('bridge');
   await hud.card(info.round, info.total, '징검다리 건너기', '가라앉는 발판을 밟으면 볼풀로 퐁당!', m, m - quota);
 
   // 반딧불이의 힌트를 받은 사람은 안전. 나머지 중에서 빠질 사람을 같은 확률로 정합니다.
@@ -3232,7 +3755,7 @@ async function gameBridge(arena, alive, quota, hud, info) {
     }
   }
   await Clock.sleep(1300);
-  view.auto = false; view.shot('goal'); Snd.play('whistle');
+  view.auto = false; view.shot('goal'); Music.stop(.3); Snd.play('whistle');
   const pass = V.filter(v => v.where === 'goal' || v.where === 'bridge' || v.where === 'start' || v.where === 'walk');
   Cast.say(`🎉 ${pass.length}명 통과${pass.length <= 4 ? ': ' + names(pass) : ''}! 빠진 친구들은 볼풀에서 응원합니다`, 3);
   for (const v of pass) view.confetti(v.x, BR_H + 3, v.z, Math.max(6, Math.round(50 / pass.length)));
@@ -3370,7 +3893,7 @@ async function gameChairs(arena, alive, quota, hud, info) {
   const V = view.V, m0 = V.length, names = vs => vs.length <= 3 ? vs.map(v => v.name).join(', ') : `${vs[0].name} 외 ${vs.length - 1}명`;
   // 판마다 가릴 인원. 단독 종목은 판마다 절반쯤씩 줄이고(예: 30 → 15 → 8 → 4 → 2 → 1), 서바이벌 결승은 세 판까지만 합니다.
   let per = [];
-  if (info.solo) { let m = m0; const T = m0 - quota; while (m > T) { const nx = Math.max(T, Math.ceil(m / 2)); per.push(m - nx); m = nx; } }
+  if (info.solo && !SHORT) { let m = m0; const T = m0 - quota; while (m > T) { const nx = Math.max(T, Math.ceil(m / 2)); per.push(m - nx); m = nx; } }
   else { const k = Math.min(3, quota); per = Array.from({ length: k }, (_, i) => Math.floor(quota / k) + (i < quota % k ? 1 : 0)); }
   const R = per.length;
   let cur = V.slice(), gone = 0;
@@ -3387,17 +3910,17 @@ async function gameChairs(arena, alive, quota, hud, info) {
       await Clock.sleep(1700); v.zone = false;
     }
     // 음악에 맞춰 돌기
-    view.music = true; view.auto = true; view.shot('orbit'); view.cutEnd = view.t + 3.4;
+    view.music = true; view.auto = true; view.shot('orbit'); view.cutEnd = view.t + 3.4; Music.play('chairs', { cont: true, fade: .03 });
     Cast.say(r === 0 ? `🎵 음악이 나오면 의자 둘레를 돕니다. 의자는 ${view.chairs.length}개, 사람은 ${cur.length}명!` : pick(['🎵 다시 음악이 나옵니다!', '🎵 빙글빙글, 언제 멈출까요?', last ? '🎵 마지막 판입니다!' : '🎵 눈치 싸움이 시작됩니다']), 2);
     const beats = Math.round(rnd(17, 30));
     for (let i = 0; i < beats; i++) {
-      if (!Clock.skip) Snd.tone(CHAIR_TUNE[i % CHAIR_TUNE.length], .17, { type: 'triangle', vol: .1 });
+      if (!Clock.skip && !Music.ok()) Snd.tone(CHAIR_TUNE[i % CHAIR_TUNE.length], .17, { type: 'triangle', vol: .1 });   // 배경 음악을 꺼 둔 경우에는 예전처럼 한 음씩 들려줍니다
       if (i % 2 === 0) view.note();
       if (i === beats - 8) Cast.say(pick(['👀 슬슬 멈출 것 같은데…', '👀 의자에서 눈을 못 뗍니다', '👀 다들 의자 쪽으로 붙습니다']), 1);
       await Clock.sleep(185);
     }
     // 멈춤
-    view.auto = false; view.stop(victims); view.shot('dash'); view.kick = .14; Snd.play('whistle'); buzz(60);
+    view.auto = false; view.stop(victims); view.shot('dash'); view.kick = .14; Music.stop(.03); Snd.play('whistle'); buzz(60);   // 음악이 뚝!
     Cast.say(pick(['🪑 음악이 멈췄습니다! 앉아!', '🪑 뚝! 빨리 앉으세요!', '🪑 멈췄다! 자리 잡기!']), 3);
     await Clock.sleep(1700);
     for (const v of victims) { v.hot = 3; v.zone = true; view.label(v, pick(['어? 내 자리…', '한발 늦었다!', '앗, 벌써 찼네!']), 'say'); Snd.play('tick'); }
@@ -3613,17 +4136,17 @@ const pad2 = n => String(n).padStart(2, '0');
 const Share = {
   host: null, cur: null, delay: 0, timer: 0, jt: 0, ready: false, started: false,
   encode(o) {
-    const head = [SHARE_VER, SHARE_GAMES.indexOf(o.game), SHARE_MODES.indexOf(o.mode), o.count, o.bo, o.seed.toString(36), o.at ? Math.round(o.at / 1000).toString(36) : 0, o.teams ? o.teams.join('') : ''].join(',');
+    const head = [SHARE_VER, SHARE_GAMES.indexOf(o.game), SHARE_MODES.indexOf(o.mode), o.count, o.bo, o.seed.toString(36), o.at ? Math.round(o.at / 1000).toString(36) : 0, o.teams ? o.teams.join('') : ''].concat(o.short ? [1] : []).join(',');   // 짧게 하기는 끝에 1을 덧붙입니다
     const bytes = new TextEncoder().encode(head + '\n' + o.names.join('\n')); let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   },
   decode(s) {
     try {
       const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/')), [head, ...names] = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))).split('\n');
-      const [ver, g, m, count, bo, seed, at, tm] = head.split(','), game = SHARE_GAMES[+g], mode = SHARE_MODES[+m];
+      const [ver, g, m, count, bo, seed, at, tm, sh] = head.split(','), game = SHARE_GAMES[+g], mode = SHARE_MODES[+m];
       const teams = game === 'tug' && tm && tm.length === names.length && /^[01]+$/.test(tm) && tm.includes('0') && tm.includes('1') ? [...tm].map(Number) : null;
       if (ver !== SHARE_VER || !game || !mode || names.length < 2 || names.length > MAXN) return null;
-      return { game, mode, count: clamp(+count | 0, 1, names.length - 1), bo: +bo === 3 ? 3 : 1, seed: parseInt(seed, 36) >>> 0, at: at === '0' ? 0 : parseInt(at, 36) * 1000, teams, names: names.map(n => n.slice(0, 40)) };
+      return { game, mode, count: clamp(+count | 0, 1, names.length - 1), bo: +bo === 3 ? 3 : 1, seed: parseInt(seed, 36) >>> 0, at: at === '0' ? 0 : parseInt(at, 36) * 1000, teams, short: sh === '1', names: names.map(n => n.slice(0, 40)) };
     } catch (e) { return null; }
   },
   url(o) { return location.href.split('#')[0] + '#j=' + this.encode(o); },
@@ -3634,7 +4157,7 @@ const Share = {
     const game = S.game;
     const teams = game === 'tug' && S.teamMode === 'manual' ? names.map((nm, i) => teamOf(nm, i)) : null;
     if (teams && (!teams.includes(0) || !teams.includes(1))) { toast('두 팀에 한 명 이상씩 넣어 주세요'); return; }
-    this.host = { game, mode: game === 'tug' ? 'tug' : S.mode[game], count: clamp(S.count | 0, 1, n - 1), bo: S.bo, seed: newSeed(), at: 0, teams, names };
+    this.host = { game, mode: game === 'tug' ? 'tug' : S.mode[game], count: clamp(S.count | 0, 1, n - 1), bo: S.bo, seed: newSeed(), at: 0, teams, short: S.short, names };
     this.delay = 0; this.renderHost(); $('#share').hidden = false; $('#shareGo').focus();
     clearInterval(this.timer); this.timer = setInterval(() => this.tickHost(), 250);
   },
@@ -3701,6 +4224,744 @@ const Share = {
   }
 };
 
+/* ═════════ 용도: 발표 뽑기 · 게임 뽑기 · 자리 뽑기 · 모둠 뽑기 · 퀴즈 경주 ═════════
+   첫 화면 맨 위의 탭으로 용도를 고르면 오른쪽 설정 칸이 바뀝니다. 참가자 명단은 모든 용도가 같이 씁니다.
+   게임 뽑기는 예전 그대로 core.js가 맡고, 나머지 네 가지는 이 파일과 pick.js, seat.js, group.js, quiz.js가 맡습니다. */
+const USES = {   // [그림, 이름, 이름 뒷말, 시작 단추 글자]
+  pick: ['🎤', '발표', ' 뽑기', '발표자 뽑기'], game: ['🏁', '게임', ' 뽑기', '경기 시작'], seat: ['🪑', '자리', ' 뽑기', '자리 뽑기'],
+  group: ['👥', '모둠', ' 뽑기', '모둠 나누기'], quiz: ['❓', '퀴즈', ' 경주', '퀴즈 경주 시작']
+};
+/* 용도별 설정과 기록. 이 기기에만 저장됩니다. */
+const TS = (() => {
+  const d = {
+    pk: { n: 1, norep: true, timer: 0 },                 // 발표 뽑기: 한 번에 몇 명, 한 바퀴 중복 방지, 타이머(초)
+    log: {},                                             // 발표 기록: 이름 → { n: 뽑힌 횟수, r: 이번 바퀴에 뽑혔는지 }
+    absent: { d: '', names: [] },                        // 오늘 결석(날짜가 바뀌면 비웁니다)
+    st: { mode: 'pair', b: 3, c: 6, r: 5, g: 6, gs: 4, off: [], fixed: {}, show: 'one' },   // 자리: 형태, 분단, 칸, 줄, 모둠 수, 모둠당 인원, 없는 자리, 고정석, 공개 방식
+    cond: { gender: {}, mix: false, front: [], frontRows: 2, apart: [], avoid: false },     // 조건: 남/여 표시, 남녀 짝, 앞자리 배려, 떨어뜨리기, 지난 짝 피하기
+    gp: { by: 'count', n: 6, size: 4, mix: false, apart: true, show: 'one' },               // 모둠: 나누는 기준, 모둠 수, 모둠당 인원
+    qz: { goal: 7, dice: false, src: 'teams', n: 6, names: '' },   // 퀴즈 경주: 결승선까지 칸 수, 주사위로 전진, 누가 달리나(모둠 / 참가자 명단), 모둠 수, 직접 적은 모둠 이름
+    last: null                                           // 저장한 자리표 (지난 짝 피하기에 씁니다)
+  }, s = store.get('tools', {});
+  for (const k in d) if (s[k] != null) d[k] = d[k] && typeof d[k] === 'object' && !Array.isArray(d[k]) ? Object.assign(d[k], s[k]) : s[k];
+  return d;
+})();
+const saveT = () => store.set('tools', TS);
+const tget = k => k.split('.').reduce((o, p) => o[p], TS);
+const tset = (k, v) => { const ps = k.split('.'), last = ps.pop(); ps.reduce((o, p) => o[p], TS)[last] = v; saveT(); };
+const T_LIM = { 'pk.n': [1, 10], 'st.b': [1, 6], 'st.c': [1, 10], 'st.r': [1, 10], 'st.g': [2, 12], 'gp.n': [2, 15], 'gp.size': [2, 8], 'qz.goal': [3, 15], 'qz.n': [2, 12], 'cond.frontRows': [1, 3] };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+function absentSet() { const d = today(); if (TS.absent.d !== d) { TS.absent = { d, names: [] }; saveT(); } return new Set(TS.absent.names); }
+/* 명단: 같은 이름이 또 나오면 뒤에 (2), (3)을 붙여 서로 구분합니다 */
+function roster() { const seen = {}; return parseNames(S.text).slice(0, MAXN).map(n => { seen[n] = (seen[n] || 0) + 1; return seen[n] > 1 ? `${n}(${seen[n]})` : n; }); }
+
+/* 퀴즈 경주에서 달리는 모둠들: 모둠 이름을 직접 적었으면 그 이름, 아니면 1모둠, 2모둠 … (참가자 명단은 건드리지 않습니다) */
+function quizTeams() { const q = TS.qz; if (q.src === 'roster') return roster().slice(0, 12); const own = parseNames(q.names || '').slice(0, 12); return own.length >= 2 ? own : Array.from({ length: clamp(q.n, 2, 12) }, (_, i) => `${i + 1}모둠`); }
+
+/* 설정 칸에 쓰는 조각들: 고르기 단추, 더하기·빼기, 켜고 끄기 */
+const hSeg = (k, opts) => `<div class="seg" role="radiogroup" data-seg="${k}" style="--n:${opts.length}">${opts.map(([v, l]) => `<button type="button" role="radio" aria-checked="${String(tget(k)) === String(v)}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const hStep = (k, unit) => `<div class="stepper" data-step="${k}"><button type="button" data-d="-1" aria-label="줄이기"${tget(k) <= T_LIM[k][0] ? ' disabled' : ''}>−</button><output>${tget(k)}${unit}</output><button type="button" data-d="1" aria-label="늘리기"${tget(k) >= T_LIM[k][1] ? ' disabled' : ''}>+</button></div>`;
+const hTgl = (k, label) => `<label class="tgl"><input type="checkbox" data-chk="${k}"${tget(k) ? ' checked' : ''}><span>${label}</span></label>`;
+function toolInput(e) {   // 위 조각들을 눌렀을 때. 바뀐 것이 있으면 true
+  const t = e.target;
+  if (e.type === 'change') { if (t.dataset && t.dataset.chk) { tset(t.dataset.chk, t.checked); return true; } return false; }
+  const sb = t.closest('[data-seg] button'); if (sb) { const v = sb.dataset.v; tset(sb.parentNode.dataset.seg, v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? +v : v); return true; }
+  const st = t.closest('[data-step] button'); if (st) { const k = st.parentNode.dataset.step; tset(k, clamp(tget(k) + +st.dataset.d, T_LIM[k][0], T_LIM[k][1])); return true; }
+  return false;
+}
+
+/* ── 조건 정하기 창: 자리 뽑기와 모둠 뽑기가 같이 씁니다 ── */
+const Cond = {
+  count() { const c = TS.cond, names = new Set(roster()); return (c.mix ? 1 : 0) + (c.front.some(n => names.has(n)) ? 1 : 0) + c.apart.filter(([a, b]) => names.has(a) && names.has(b)).length + (c.avoid && TS.last ? 1 : 0) + Object.keys(TS.st.fixed).length; },
+  open() { this.render(); $('#cond').hidden = false; $('#condClose').focus(); },
+  close() { $('#cond').hidden = true; Uses.render(); Uses.refresh(); },
+  render() {
+    const names = roster(), c = TS.cond, body = $('#condBody'), top = body.scrollTop, front = new Set(c.front);
+    const opt = sel => `<option value="">학생 고르기</option>` + names.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    const ap = c.apart.filter(([a, b]) => names.includes(a) && names.includes(b));
+    body.innerHTML = names.length < 2 ? '<p class="t-help">먼저 참가자 칸에 이름을 적어 주세요.</p>' : `
+      <section><h4>남/여 표시 <small>이름을 누를 때마다 표시 없음 → 남 → 여로 바뀝니다</small></h4>
+        <div class="chips" data-chips="gender">${names.map(n => `<button type="button" class="chip ${c.gender[n] || ''}" data-n="${esc(n)}">${esc(n)}${c.gender[n] ? `<b>${c.gender[n] === 'm' ? '남' : '여'}</b>` : ''}</button>`).join('')}</div>
+        ${hTgl('cond.mix', '남녀 짝으로 앉히기 <small>자리 뽑기에서, 남학생과 여학생이 짝이 되게 합니다(모둠 배치는 모둠마다 고르게)</small>')}</section>
+      <section><h4>앞자리 배려 <small>고른 학생은 앞에서</small> ${hStep('cond.frontRows', '줄')} <small>안에 앉습니다</small></h4>
+        <div class="chips" data-chips="front">${names.map(n => `<button type="button" class="chip ${front.has(n) ? 'on' : ''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></section>
+      <section><h4>떨어뜨리기 <small>두 사람이 짝·옆자리·같은 모둠이 되지 않게 합니다</small></h4>
+        <div class="apart">${ap.map(([a, b]) => `<span>${esc(a)} ↔ ${esc(b)}<button type="button" data-ap="${esc(a)}|${esc(b)}" aria-label="지우기">×</button></span>`).join('') || '<i>아직 없습니다</i>'}</div>
+        <div class="t-row"><select id="apA" aria-label="첫 번째 학생">${opt('')}</select><span>↔</span><select id="apB" aria-label="두 번째 학생">${opt('')}</select><button type="button" class="chip-btn" data-act="apAdd">추가</button></div></section>
+      <section>${hTgl('cond.avoid', `지난번 짝과 다시 만나지 않게 <small>${TS.last ? `저장한 자리표(${new Date(TS.last.t).toLocaleDateString('ko-KR')}) 기준` : '자리 뽑기 결과에서 "이 배치로 저장"을 누르면 다음부터 쓸 수 있습니다'}</small>`)}</section>
+      <p class="t-help">조건은 이 기기에만 저장되고, 뽑는 화면과 결과에는 표시되지 않습니다. 고정석은 교실 그림에서 책상을 눌러 정합니다.</p>`;
+    body.scrollTop = top;
+  },
+  click(e) {
+    const c = TS.cond, chip = e.target.closest('.chip'), del = e.target.closest('[data-ap]'), act = e.target.closest('[data-act]');
+    if (chip) {
+      const n = chip.dataset.n, kind = chip.parentNode.dataset.chips;
+      if (kind === 'gender') { const g = c.gender[n]; if (!g) c.gender[n] = 'm'; else if (g === 'm') c.gender[n] = 'f'; else delete c.gender[n]; }
+      else c.front = c.front.includes(n) ? c.front.filter(x => x !== n) : c.front.concat(n);
+    } else if (del) { const [a, b] = del.dataset.ap.split('|'); c.apart = c.apart.filter(p => !(p[0] === a && p[1] === b)); }
+    else if (act) {
+      const a = $('#apA').value, b = $('#apB').value;
+      if (!a || !b || a === b) { toast('서로 다른 두 학생을 골라 주세요'); return; }
+      if (c.apart.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a))) { toast('이미 넣은 조건입니다'); return; }
+      c.apart.push([a, b]);
+    } else if (!toolInput(e)) return;
+    saveT(); this.render();
+  }
+};
+$('#condBody').addEventListener('click', e => Cond.click(e));
+$('#condBody').addEventListener('change', e => { if (toolInput(e)) Cond.render(); });
+$('#condClose').addEventListener('click', () => Cond.close());
+$('#cond').addEventListener('click', e => { if (e.target.id === 'cond') Cond.close(); });
+
+/* ── 첫 화면: 탭과 용도별 설정 칸 ── */
+const Uses = {
+  init() {
+    $('#uses').innerHTML = Object.entries(USES).map(([k, u]) => `<button type="button" role="tab" data-use="${k}"><span aria-hidden="true">${u[0]}</span><b>${u[1]}</b><i>${u[2]}</i></button>`).join('');
+    $('#uses').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (!b) return; S.use = b.dataset.use; store.set('use', S.use); this.render(); refresh(); });
+    const col = $('#scrSetup .col2');
+    col.addEventListener('click', e => this.click(e));
+    col.addEventListener('change', e => { if (S.use !== 'game' && toolInput(e)) { this.render(); this.refresh(); } });
+    col.addEventListener('input', e => { if (e.target.id === 'qzNames') { TS.qz.names = e.target.value; saveT(); this.refresh(); } });   // 글자를 치는 동안에는 칸을 다시 그리지 않습니다(커서 유지)
+    if (!USES[S.use]) S.use = 'game';
+    this.render();
+  },
+  render() {   // 고른 용도에 맞는 칸만 보여 주고 내용을 다시 그립니다
+    const u = S.use;
+    $$('#uses [data-use]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.use === u)));
+    $('.blk-games').hidden = $('.blk-mode').hidden = u !== 'game';
+    for (const [k, id] of [['pick', 'blkPick'], ['seat', 'blkSeat'], ['group', 'blkGroup'], ['quiz', 'blkQuiz']]) $('#' + id).hidden = u !== k;
+    $('#btnStart').textContent = USES[u][3]; $('#btnShare').hidden = u !== 'game'; $('#btnFillTeam').hidden = u !== 'game';
+    $('#scrSetup').dataset.use = u;
+    if (u !== 'game') { $('#excluded').hidden = true; this['draw_' + u](); }
+  },
+  draw_pick() {
+    const names = roster(), ab = absentSet(), present = names.filter(n => !ab.has(n)), left = present.filter(n => !(TS.log[n] && TS.log[n].r)).length;
+    TS.pk.n = clamp(TS.pk.n, 1, Math.max(1, Math.min(10, present.length)));
+    $('#pickBody').innerHTML = `
+      <div class="t-row"><span class="t-grp"><span class="t-lab">한 번에</span>${hStep('pk.n', '명')}</span><span class="t-grp wide"><span class="t-lab">발표 타이머</span>${hSeg('pk.timer', [[0, '없음'], [60, '1분'], [120, '2분'], [180, '3분']])}</span></div>
+      ${hTgl('pk.norep', '한 바퀴 돌 때까지 같은 사람은 다시 안 뽑기')}
+      <div class="t-head"><b>발표 기록 <span>${names.length ? (TS.pk.norep ? `이번 바퀴에 남은 사람 ${left}명` : `오늘 나온 사람 ${present.length}명`) + ' · 이름을 누르면 오늘 결석' : ''}</span></b><div class="t-mini"><button type="button" class="chip-btn" data-act="pkClear">기록 지우기</button><button type="button" class="chip-btn" data-act="abClear">결석 지우기</button></div></div>
+      <div class="chips" data-chips="absent">${names.map(n => { const L = TS.log[n] || {}; return `<button type="button" class="chip ${ab.has(n) ? 'off' : TS.pk.norep && L.r ? 'done' : ''}" data-n="${esc(n)}">${esc(n)}${L.n ? `<b>${L.n}</b>` : ''}</button>`; }).join('') || '<i class="t-empty">참가자 칸에 이름을 적으면 여기에 나옵니다</i>'}</div>`;
+  },
+  draw_seat() {
+    const st = TS.st, names = roster(), plan = seatPlan(st), n = names.length, usable = plan.seats.filter(s => !s.off).length, cn = Cond.count();
+    const grp = (lab, h, wide) => `<span class="t-grp${wide ? ' wide' : ''}"><span class="t-lab">${lab}</span>${h}</span>`;
+    const dims = st.mode === 'pair' ? grp('분단', hStep('st.b', '')) + grp('줄', hStep('st.r', '')) : st.mode === 'single' ? grp('칸', hStep('st.c', '')) + grp('줄', hStep('st.r', '')) : grp('모둠', hStep('st.g', '')) + grp('모둠당', hSeg('st.gs', [[4, '4명'], [6, '6명']]), true);
+    $('#seatBody').innerHTML = `
+      <div class="t-row">${hSeg('st.mode', [['pair', '짝'], ['single', '한 명씩'], ['group', '모둠']])}${dims}</div>
+      <div class="seat-wrap"><div class="seat-map">${seatBoard(plan, { edit: true, maxH: 190 })}</div>
+        <div class="seat-side"><p class="t-sum">자리 <b>${usable}</b>개 · 학생 <b>${n}</b>명${usable >= n ? ` · 빈자리 <b>${usable - n}</b>개` : ''}</p>
+          <p class="t-help">책상을 누르면 없는 자리로 바꾸거나 학생을 고정할 수 있습니다. 빈자리는 맨 뒤부터 생깁니다.</p>
+          <div class="t-row"><span class="t-lab">공개</span>${hSeg('st.show', [['one', '한 명씩'], ['row', '한 줄씩'], ['all', '한꺼번에']])}</div>
+          <div class="row-btns"><button type="button" class="chip-btn" data-act="cond">조건 정하기${cn ? ` <b class="badge">${cn}</b>` : ''}</button><button type="button" class="chip-btn" data-act="fit">학생 수에 맞추기</button>${TS.last ? '<button type="button" class="chip-btn" data-act="lastSeat">저장한 자리표</button>' : ''}</div></div></div>`;
+    this.fitSeat();
+  },
+  fitSeat() {   // 넓은 화면: 교실 그림을 설정 칸의 남는 높이만큼 키웁니다(누르기 쉽게)
+    const body = $('#seatBody'), wrap = $('.seat-wrap', body); if (!wrap) return;
+    body.style.removeProperty('--map-h');
+    if (!document.documentElement.classList.contains('wide') || body.clientHeight < 60) return;
+    const top = (wrap.getBoundingClientRect().top - body.getBoundingClientRect().top) / (UI.u || 1);
+    body.style.setProperty('--map-h', Math.floor(clamp(body.clientHeight - top - $('.chalk', wrap).offsetHeight - 14, 96, 320)) + 'px');
+  },
+  draw_group() {
+    const gp = TS.gp, n = roster().length, G = groupCount(n), ap = TS.cond.apart.length;
+    $('#groupBody').innerHTML = `
+      <div class="t-row">${hSeg('gp.by', [['count', '모둠 수로'], ['size', '모둠당 인원으로']])}<span class="t-grp">${gp.by === 'count' ? hStep('gp.n', '모둠') : hStep('gp.size', '명씩')}</span></div>
+      <p class="t-sum">${n >= 2 ? `${n}명 → <b>${G}모둠</b> (${groupSizes(n, G)})` : '참가자를 2명 이상 적어 주세요'}</p>
+      <div class="t-two">${hTgl('gp.mix', '남녀 고르게 나누기 <small>조건 정하기에서 남/여를 표시해야 합니다</small>')}
+      ${hTgl('gp.apart', `떨어뜨리기 조건 지키기 <small>${ap ? `지금 ${ap}쌍` : '조건 정하기에서 넣을 수 있습니다'}</small>`)}</div>
+      <div class="t-row"><span class="t-lab">공개</span>${hSeg('gp.show', [['one', '한 명씩'], ['all', '한꺼번에']])}<button type="button" class="chip-btn" data-act="cond">조건 정하기</button></div>`;
+  },
+  draw_quiz() {
+    const q = TS.qz, grp = (lab, h, wide) => `<span class="t-grp${wide ? ' wide' : ''}"><span class="t-lab">${lab}</span>${h}</span>`;
+    $('#quizBody').innerHTML = `
+      <p class="t-help big">문제를 맞힌 쪽의 <b>＋</b> 단추를 누르면 캐릭터가 한 칸 전진하고, 먼저 결승선에 닿으면 이깁니다.</p>
+      <div class="t-row">${hSeg('qz.src', [['teams', '모둠 대항'], ['roster', '참가자 명단으로']])}</div>
+      ${q.src === 'teams' ? `<div class="t-row">${grp('모둠 수', hStep('qz.n', '모둠'))}<span class="t-grp wide"><input type="text" id="qzNames" value="${esc(q.names || '')}" placeholder="이름을 바꾸려면: 독수리, 호랑이, 돌고래" aria-label="모둠 이름 (쉼표로 구분)" autocomplete="off"></span></div>` : '<p class="t-help">참가자 칸의 이름이 그대로 선수가 됩니다. 12명까지 달릴 수 있습니다.</p>'}
+      <div class="t-row">${grp('결승선까지', hStep('qz.goal', '칸'))}${grp('맞히면', hSeg('qz.dice', [[false, '한 칸'], [true, '주사위 1~3칸']]), true)}</div>
+      <p class="t-help">키보드 숫자 1~9, 0으로도 전진시킬 수 있습니다. 경기 중에 문제 타이머(10초·30초)를 쓸 수 있습니다.</p>`;
+  },
+  click(e) {
+    if (S.use === 'game') return;
+    const chip = e.target.closest('.chip'), act = e.target.closest('[data-act]'), desk = e.target.closest('.seat-map .desk');
+    if (chip && chip.parentNode.dataset.chips === 'absent') { const n = chip.dataset.n, ab = absentSet(); ab.has(n) ? ab.delete(n) : ab.add(n); TS.absent.names = [...ab]; saveT(); }
+    else if (desk) { this.deskSheet(desk.dataset.seat); return; }
+    else if (act) {
+      const a = act.dataset.act;
+      if (a === 'cond') { Cond.open(); return; }
+      if (a === 'lastSeat') { Seat.openSaved(); return; }
+      if (a === 'pkClear') { sheet({ title: '발표 기록을 모두 지울까요?', body: '<p>뽑힌 횟수와 이번 바퀴 기록이 지워집니다.</p>', ok: '지우기', onOk: () => { TS.log = {}; saveT(); this.render(); this.refresh(); } }); return; }
+      if (a === 'abClear') { TS.absent.names = []; saveT(); }
+      if (a === 'fit') { const st = TS.st, n = roster().length, off = seatPlan(st).seats.filter(s => s.off).length; if (st.mode === 'group') st.g = clamp(Math.ceil((n + off) / st.gs), 2, 12); else st.r = clamp(Math.ceil((n + off) / (st.mode === 'pair' ? st.b * 2 : st.c)), 1, 10); saveT(); }
+    } else if (!toolInput(e)) return;
+    this.render(); this.refresh();
+  },
+  deskSheet(id) {   // 교실 그림에서 책상을 눌렀을 때: 없는 자리, 고정석
+    const st = TS.st, names = roster(), taken = new Set(Object.entries(st.fixed).filter(([k]) => k !== id).map(([, v]) => v));
+    sheet({
+      title: '이 자리', ok: '확인',
+      body: `<label class="tgl"><input type="checkbox" id="dkOff"${st.off.includes(id) ? ' checked' : ''}><span>없는 자리로 두기</span></label><p style="margin:12px 0 6px">이 자리에 고정할 학생 (시력·키 등 배려)</p><select id="dkFix"><option value="">고정 안 함</option>${names.filter(n => !taken.has(n)).map(n => `<option${st.fixed[id] === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`,
+      onOk: b => {
+        const off = $('#dkOff', b).checked, fix = $('#dkFix', b).value;
+        st.off = st.off.filter(x => x !== id).concat(off ? [id] : []); delete st.fixed[id]; if (fix && !off) st.fixed[id] = fix;
+        saveT(); this.render(); this.refresh();
+      }
+    });
+  },
+  refresh() {   // 아래쪽 안내 글과 시작 단추
+    const names = roster(), n = names.length, u = S.use; let hint = '', ok = true;
+    $('#cnt').textContent = n + '명';
+    if (u === 'pick') {
+      const ab = absentSet(), present = names.filter(x => !ab.has(x)), k = Math.min(TS.pk.n, present.length);
+      ok = present.length >= 1; hint = ok ? `${present.length}명 중에서 ${k}명을 뽑습니다.${TS.pk.timer ? ` 뽑은 뒤 ${TS.pk.timer / 60}분 타이머를 쓸 수 있습니다.` : ''}` : '참가자를 적어 주세요.';
+    } else if (u === 'seat') {
+      const usable = seatPlan(TS.st).seats.filter(s => !s.off).length; ok = n >= 2 && usable >= n;
+      hint = n < 2 ? '참가자를 2명 이상 적어 주세요.' : ok ? `${n}명의 자리를 뽑습니다.${usable > n ? ` 빈자리 ${usable - n}개.` : ''}` : `자리가 ${n - usable}개 모자랍니다. 줄을 늘리거나 '학생 수에 맞추기'를 눌러 주세요.`;
+    } else if (u === 'group') {
+      const G = groupCount(n); ok = n >= 2 && G >= 2 && G <= n; hint = n < 2 ? '참가자를 2명 이상 적어 주세요.' : ok ? `${n}명을 ${G}모둠으로 나눕니다.` : '모둠 수가 학생 수보다 많습니다.';
+    } else {
+      const teams = quizTeams(), who = TS.qz.src === 'roster' ? '명' : '모둠'; ok = teams.length >= 2;
+      hint = !ok ? '참가자를 2명 이상 적어 주세요.' : `${teams.length}${who}이 결승선까지 ${TS.qz.goal}칸을 달립니다.${TS.qz.src === 'roster' && n > 12 ? ' (명단의 앞 12명만 달립니다.)' : ''}`;
+    }
+    $('#hint').textContent = hint; $('#btnStart').disabled = !ok;
+  },
+  async start() {
+    await Chars.load(); Chars.build();
+    ({ pick: () => Pick.open(), seat: () => Seat.run(), group: () => Group.run(), quiz: () => Quiz.open() })[S.use]();
+  }
+};
+
+/* ── 도구 화면(scrTool) 공통 ── */
+const Tool = { token: 0, fast: false, act: null, key: null, onResize: null };
+function toolOpen(name, cls) {   // 화면을 비우고 엽니다. 돌려주는 번호가 바뀌면 진행 중이던 연출은 스스로 멈춥니다
+  Tool.token++; Tool.fast = false; Tool.act = Tool.key = Tool.onResize = null; Timer.hide(); Fx.clear(); toolH = toolW = 0;
+  $('#tName').textContent = name; $('#tStat').textContent = ''; $('#tBar').innerHTML = '';
+  const t = $('#tool'); t.className = 'tool' + (cls ? ' t-' + cls : ''); t.innerHTML = '';
+  if (!$('#scrTool').classList.contains('on')) setScreen('scrTool');
+  wake(true); Snd.ensure();
+  return Tool.token;
+}
+function toolBar(btns) { $('#tBar').innerHTML = btns.map(([act, label, cls]) => `<button type="button" class="${cls || 'btn'}" data-act="${act}">${label}</button>`).join(''); $('#tBar').style.setProperty('--n', btns.length); toolSize(); }
+function toolHome() { Tool.token++; Tool.act = Tool.key = Tool.onResize = null; Timer.hide(); Music.stop(.2); wake(false); Fx.clear(); setScreen('scrSetup'); Uses.render(); refresh(); }
+const toolSleep = ms => new Promise(r => Tool.fast ? r() : setTimeout(r, ms));
+$('#tBar').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (b.dataset.act === 'home') toolHome(); else if (Tool.act) Tool.act(b.dataset.act, b); });
+$('#tool').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && Tool.act) Tool.act(b.dataset.act, b); });
+addEventListener('keydown', e => { if (!$('#scrTool').classList.contains('on') || !$('#sheet').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (Tool.key && Tool.key(e) !== false) e.preventDefault(); });
+/* 도구 화면의 높이를 CSS에 알려 줍니다(--th). 낮은 화면에서도 큰 카드가 넘치지 않게 글자와 그림 크기를 여기에 맞춥니다 */
+let toolH = 0, toolW = 0;
+const toolSize = () => {   // 크기가 실제로 바뀌었을 때만(아래 단추 줄이 바뀌거나 창 크기가 바뀔 때) 화면을 다시 맞춥니다
+  const t = $('#tool'), h = t.clientHeight, w = t.clientWidth; if (!h || (h === toolH && w === toolW)) return; toolH = h; toolW = w;
+  t.style.setProperty('--th', h + 'px'); if (Tool.onResize && $('#scrTool').classList.contains('on')) Tool.onResize();
+};
+if (window.ResizeObserver) new ResizeObserver(toolSize).observe($('#tool'));
+addEventListener('resize', () => { toolSize(); if ($('#scrTool').classList.contains('on')) { if (Tool.onResize) Tool.onResize(); } else if (S.use === 'seat' && $('#scrSetup').classList.contains('on')) Uses.fitSeat(); });
+/* 캐릭터: 명단 순서대로 한 명씩 배정합니다(36명까지는 겹치지 않게) */
+const avaOf = i => Chars.list[i % Chars.list.length];
+/* 캐릭터가 from에서 to까지 달려가는 그림 (도구 화면 안의 좌표, px) */
+function flyTo(img, from, to, size, ms) {
+  return new Promise(res => {
+    if (Tool.fast) return res();
+    const e = el('img', 'flyer'); e.src = img; e.alt = ''; e.style.cssText = `width:${size}px;height:${size}px;left:${from.x - size / 2}px;top:${from.y - size}px;transition:left ${ms}ms cubic-bezier(.3,.1,.3,1),top ${ms}ms cubic-bezier(.3,.1,.3,1)`;
+    if (to.x < from.x) e.classList.add('flip');
+    $('#tool').appendChild(e); e.getBoundingClientRect();
+    e.style.left = (to.x - size / 2) + 'px'; e.style.top = (to.y - size) + 'px';
+    setTimeout(() => { e.remove(); res(); }, ms + 20);
+  });
+}
+/* 그림 파일로 저장 */
+function saveImage(canvas, name) { const a = el('a'); a.download = name; a.href = canvas.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); toast('이미지로 저장했습니다'); }
+function printImage(canvas) { $('#printBox').innerHTML = `<img src="${canvas.toDataURL('image/png')}" alt="">`; setTimeout(() => window.print(), 80); }
+const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+
+/* ── 타이머: 발표 시간, 퀴즈 문제 시간 ── */
+const Timer = {
+  box: null, iv: 0, end: 0, left: 0, sec: 0, on: false, beeped: 0,
+  show(sec, auto) {
+    this.hide(); this.sec = this.left = sec; this.on = false;
+    this.box = el('div', 'timer', `<output></output><div><button type="button" class="chip-btn" data-t="go">시작</button><button type="button" class="chip-btn" data-t="reset">다시</button><button type="button" class="chip-btn" data-t="x" aria-label="타이머 닫기">×</button></div>`);
+    this.box.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const k = b.dataset.t; if (k === 'x') this.hide(); else if (k === 'reset') { this.stop(); this.left = this.sec; this.draw(); } else this.on ? this.stop() : this.go(); });
+    $('#tool').appendChild(this.box); this.draw(); if (auto) this.go();
+  },
+  go() { if (this.left <= 0) this.left = this.sec; this.on = true; this.end = Date.now() + this.left * 1000; this.beeped = Math.ceil(this.left); clearInterval(this.iv); this.iv = setInterval(() => this.tick(), 100); this.draw(); },
+  stop() { this.on = false; clearInterval(this.iv); this.draw(); },
+  tick() {
+    this.left = Math.max(0, (this.end - Date.now()) / 1000); const s = Math.ceil(this.left);
+    if (s !== this.beeped) { this.beeped = s; if (s > 0 && s <= 5) Snd.play('beep'); }
+    if (this.left <= 0) { this.stop(); Snd.play('alarm'); setTimeout(() => Snd.play('alarm'), 450); buzz(300); }
+    this.draw();
+  },
+  draw() {
+    if (!this.box) return; const s = Math.ceil(this.left);
+    $('output', this.box).textContent = this.left <= 0 ? '시간 끝!' : `${Math.floor(s / 60)}:${pad2(s % 60)}`;
+    this.box.classList.toggle('warn', this.left > 0 && this.left <= 10); this.box.classList.toggle('end', this.left <= 0);
+    $('[data-t="go"]', this.box).textContent = this.on ? '멈춤' : '시작';
+  },
+  hide() { clearInterval(this.iv); this.on = false; if (this.box) { this.box.remove(); this.box = null; } }
+};
+
+/* ═════════ 발표 뽑기 ═════════
+   무대에 선 캐릭터들 위로 조명이 돌다가 멈춥니다. 수업 중에 바로바로 쓰도록 5초 안팎에 끝납니다.
+   · 한 바퀴 돌 때까지 같은 사람은 다시 안 뽑기(기본): 모두 한 번씩 뽑히면 새 바퀴가 시작됩니다.
+   · 뽑는 계산은 pickDraw 하나입니다. 후보를 씨앗 난수로 섞어 앞에서부터 k명을 고릅니다(누구나 같은 확률). */
+function pickDraw(cands, k, rng) { return rng.shuffle(cands).slice(0, k); }
+/* 이번에 뽑을 후보를 정합니다. 남은 사람이 모자라면 남은 사람을 먼저 넣고 새 바퀴에서 나머지를 채웁니다 */
+function pickPlan(names, absent, log, k, norep, rng) {
+  const present = names.filter(n => !absent.has(n)); k = Math.min(k, present.length);
+  if (!norep) return { winners: pickDraw(present, k, rng), present, fresh: false };
+  const left = present.filter(n => !(log[n] && log[n].r));
+  if (left.length >= k) return { winners: pickDraw(left, k, rng), present, fresh: false };
+  const more = pickDraw(present.filter(n => !left.includes(n)), k - left.length, rng);   // 새 바퀴: 방금 남아 있던 사람은 이번에 이미 뽑혔으므로 빼고
+  return { winners: rng.shuffle(left).concat(more), present, fresh: true, carried: left };
+}
+
+/* 뽑은 결과를 기록에 적습니다 */
+function pickApply(log, plan) {
+  if (plan.fresh) plan.present.forEach(n => { if (log[n]) log[n].r = false; });
+  const carried = new Set(plan.fresh ? plan.carried : []);
+  plan.winners.forEach(n => { const L = log[n] = log[n] || { n: 0 }; L.n = (L.n || 0) + 1; L.r = !carried.has(n); });
+}
+
+const Pick = {
+  names: [], last: null, before: null,
+  open() {
+    const names = this.names = roster();
+    const my = toolOpen('발표 뽑기', 'pick');
+    $('#tool').innerHTML = '<div class="pk-grid" id="pkGrid"></div><div class="pk-win" id="pkWin" hidden></div>';
+    Tool.act = a => { if (a === 'next') this.spin(); else if (a === 'redo') this.redo(); };
+    Tool.key = e => { if (e.key === ' ' || e.key === 'Enter') { const b = $('#tBar [data-act="next"]'); if (b && !b.disabled) this.spin(); } else if (e.key === 'Escape') toolHome(); else return false; };
+    Tool.onResize = () => { this.layout(); this.fitCards(); };
+    Music.stop(.2);
+    this.grid(); this.spin(my);
+  },
+  grid(fresh) {   // 무대의 캐릭터들. 결석은 빼고, 이번 바퀴에 이미 뽑힌 사람은 흐리게 (새 바퀴가 시작되면 모두 밝게)
+    const ab = absentSet(), all = this.names;
+    this.shown = all.filter(n => !ab.has(n));
+    $('#pkGrid').innerHTML = this.shown.map(n => { const L = TS.log[n] || {}, c = avaOf(all.indexOf(n)); return `<div class="pk-tile${TS.pk.norep && L.r && !fresh ? ' done' : ''}" data-n="${esc(n)}"><img src="${c.face || c.img}" alt=""><span>${esc(n)}</span>${L.n ? `<b>${L.n}</b>` : ''}</div>`; }).join('');
+    this.layout();
+  },
+  layout() {   // 인원과 화면 크기에 맞춰 한 칸의 크기를 정합니다 (스크롤 없이 모두 보이게)
+    const g = $('#pkGrid'); if (!g || !this.shown) return; const n = Math.max(1, this.shown.length), W = g.clientWidth - 24, H = g.clientHeight - 24; let best = 30, cols = 1;
+    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), s = Math.min(W / c, H / r / 1.24); if (s > best) { best = s; cols = c; } }
+    g.style.setProperty('--tw', Math.floor(Math.min(best, 150)) + 'px'); g.style.setProperty('--cols', cols);
+  },
+  fitCards() {   // 뽑힌 사람 카드: 인원과 화면에 맞춰 가장 크게, 넘치지 않게
+    const box = $('#pkWin'), cards = box ? $$('.pk-card', box) : []; if (!cards.length || box.hidden) return;
+    const k = cards.length, top = TS.pk.timer && box.clientWidth < 640 ? 100 : 0; box.style.paddingTop = (12 + top) + 'px';
+    const W = box.clientWidth - 24, H = box.clientHeight - top - $('.pk-say', box).offsetHeight - 36; let best = 0;
+    for (let c = 1; c <= k; c++) { const r = Math.ceil(k / c), w = Math.min((W - (c - 1) * 12) / c, (H - (r - 1) * 12) / r / 1.16); if (w > best) best = w; }
+    const cw = Math.floor(clamp(best, 56, k === 1 ? 340 : 240)); $('.pk-cards', box).style.setProperty('--cw', cw + 'px');
+    cards.forEach(c => { const st = $('strong', c); st.style.fontSize = Math.min(cw * .27, cw * .88 / nameLen(st.textContent)).toFixed(1) + 'px'; });
+  },
+  async spin(my = Tool.token) {
+    const rng = makeRng(newSeed()), ab = absentSet(), plan = pickPlan(this.names, ab, TS.log, TS.pk.n, TS.pk.norep, rng);
+    if (!plan.winners.length) { toast('뽑을 사람이 없습니다'); toolHome(); return; }
+    Timer.hide(); Fx.clear(); $('#pkWin').hidden = true; $('#tool').classList.remove('won');
+    if (plan.fresh) toast('모두 한 번씩 뽑혔습니다. 새 바퀴를 시작합니다');
+    toolBar([['home', '처음으로'], ['next', '뽑는 중…', 'cta']]); $('#tBar [data-act="next"]').disabled = true; this.grid(plan.fresh);
+    const undone = n => !TS.pk.norep || plan.fresh || !(TS.log[n] && TS.log[n].r);
+    $('#tStat').textContent = TS.pk.norep ? `이번 바퀴 남은 사람 ${plan.present.filter(undone).length}명` : `${plan.present.length}명`;
+    const tiles = {}; $$('#pkGrid .pk-tile').forEach(t => { tiles[t.dataset.n] = t; });
+    const pool = plan.present.filter(n => undone(n) && tiles[n]);
+    Music.play('pick', { fade: .05 });
+    for (let w = 0; w < plan.winners.length; w++) {
+      const target = plan.winners[w], cands = pool.filter(n => !plan.winners.slice(0, w).includes(n));
+      // 조명이 점점 느려지다가 멈춥니다. 첫 사람은 3초쯤, 그다음 사람부터는 1초쯤
+      const steps = []; for (let d = w ? 70 : 55; d < (w ? 260 : 400); d *= w ? 1.22 : 1.13) steps.push(d);
+      let cur = null;
+      for (let i = 0; i < steps.length; i++) {
+        let nx = i === steps.length - 1 ? target : cands[Math.floor(Math.random() * cands.length)];
+        if (nx === cur && cands.length > 1 && i < steps.length - 1) nx = cands[(cands.indexOf(nx) + 1) % cands.length];
+        if (cur) tiles[cur].classList.remove('spot'); cur = nx; tiles[cur].classList.add('spot'); Snd.play('tick');
+        await toolSleep(steps[i]); if (my !== Tool.token) return;
+      }
+      tiles[target].classList.remove('spot'); tiles[target].classList.add('hit'); Snd.play('tokhi'); buzz(40);
+      await toolSleep(w === plan.winners.length - 1 ? 520 : 260); if (my !== Tool.token) return;
+    }
+    // 기록합니다. 새 바퀴로 넘어갈 때 지난 바퀴에서 넘어온 사람(carried)은 지난 바퀴 몫으로 뽑힌 것이라, 새 바퀴에서도 한 번 더 뽑힐 수 있습니다
+    this.before = JSON.stringify(TS.log);
+    pickApply(TS.log, plan); saveT(); this.last = plan.winners;
+    Music.stop(.05); Snd.play('fanfare'); buzz([60, 40, 120]); Fx.burst(90);
+    const many = plan.winners.length > 1;
+    $('#pkWin').innerHTML = `<p class="pk-say">${many ? `발표자 ${plan.winners.length}명!` : '발표자는…'}</p><div class="pk-cards${many ? ' many' : ''}" style="--k:${plan.winners.length}">${plan.winners.map((n, i) => `<div class="pk-card" style="--i:${i}"><img src="${avaOf(this.names.indexOf(n)).img}" alt=""><strong>${esc(n)}</strong></div>`).join('')}</div>`;
+    $('#pkWin').hidden = false; $('#tool').classList.add('won'); this.fitCards();
+    const left = this.names.filter(n => !ab.has(n) && !(TS.log[n] && TS.log[n].r)).length;
+    $('#tStat').textContent = TS.pk.norep ? `이번 바퀴 남은 사람 ${left}명` : '';
+    toolBar([['home', '처음으로'], ['redo', '다시 뽑기'], ['next', many ? '다음 사람들 뽑기' : '다음 사람 뽑기', 'cta']]);
+    if (TS.pk.timer) Timer.show(TS.pk.timer);
+  },
+  redo() {   // 방금 뽑은 것을 없던 일로 하고(기록을 뽑기 전으로 되돌리고) 다시 뽑습니다
+    if (this.before) { try { TS.log = JSON.parse(this.before); saveT(); } catch (e) {} } this.before = this.last = null; this.spin();
+  }
+};
+
+/* ═════════ 자리 뽑기 ═════════
+   교실 모양(짝 · 한 명씩 · 모둠)을 정하고 자리를 뽑습니다. 캐릭터들이 자기 자리로 달려가 앉습니다.
+   · 조건이 없으면 완전히 무작위로 섞습니다(누구나 어느 자리든 같은 확률).
+   · 조건(고정석, 앞자리 배려, 떨어뜨리기, 남녀 짝, 지난 짝 피하기)이 있으면 그 조건을 지키는 범위에서 무작위로 섞습니다.
+   · 결과는 다른 기기에서 다시 계산하지 않습니다. 자리표 링크에는 결과 자체가 담깁니다. */
+
+/* 교실 그림: 자리마다 id, 위치(x, y: 책상 하나가 가로 1, 세로 .8), 앞에서 몇 번째 줄(r), 같이 앉는 묶음(unit) */
+function seatPlan(st) {
+  const seats = []; let W, H, rows;
+  if (st.mode === 'group') {
+    const G = st.g, per = st.gs, gc = G <= 4 ? G : G <= 8 ? Math.ceil(G / 2) : Math.ceil(G / 3), gr = Math.ceil(G / gc), bh = per / 2 * .8;
+    for (let k = 0; k < G; k++) { const gx = k % gc, gy = Math.floor(k / gc); for (let s = 0; s < per; s++) seats.push({ id: `g${k}-${s}`, x: gx * 2.7 + s % 2, y: gy * (bh + .6) + Math.floor(s / 2) * .8, r: gy, c: gx * 2 + s % 2, unit: 'g' + k, k: s }); }
+    W = gc * 2 + (gc - 1) * .7; H = gr * bh + (gr - 1) * .6; rows = gr;
+  } else {
+    const pair = st.mode === 'pair', cols = pair ? st.b * 2 : st.c, R = st.r, pre = pair ? 'p' : 's';
+    for (let r = 0; r < R; r++) for (let c = 0; c < cols; c++) seats.push({ id: `${pre}${r}-${c}`, x: pair ? (c >> 1) * 2.5 + c % 2 : c * 1.3, y: r * 1.15, r, c, unit: pair ? `u${r}-${c >> 1}` : `u${r}-${c}`, k: c });
+    W = pair ? st.b * 2 + (st.b - 1) * .5 : cols + (cols - 1) * .3; H = R * .8 + (R - 1) * .35; rows = R;
+  }
+  const off = new Set(st.off); seats.forEach(s => { s.off = off.has(s.id); });
+  return { seats, W, H, rows, mode: st.mode };
+}
+/* 교실 그림을 HTML로. edit: 설정 칸의 작은 그림(누를 수 있음), at: 자리 → 이름 */
+function seatBoard(plan, o = {}) {
+  const fixed = TS.st.fixed, frontOn = o.edit && TS.cond.front.length > 0, names = o.names || [];
+  const box = s => { const x = o.flip ? plan.W - s.x - 1 : s.x, y = o.flip ? plan.H - s.y - .8 : s.y; return `left:${(x / plan.W * 100).toFixed(3)}%;top:${(y / plan.H * 100).toFixed(3)}%;width:${(100 / plan.W).toFixed(3)}%;height:${(80 / plan.H).toFixed(3)}%`; };
+  const desks = plan.seats.map(s => {
+    if (o.edit) return `<button type="button" class="desk${s.off ? ' off' : ''}${fixed[s.id] && !s.off ? ' fx' : ''}${frontOn && s.r < TS.cond.frontRows ? ' fr' : ''}" data-seat="${s.id}" style="${box(s)}" aria-label="자리">${s.off ? '' : fixed[s.id] ? `<span>${esc(fixed[s.id])}</span>` : ''}</button>`;
+    if (s.off) return '';
+    const n = o.at[s.id], c = n ? avaOf(Math.max(0, names.indexOf(n))) : null;
+    return `<div class="desk${n ? (o.wait ? ' wait' : '') : ' empty'}" data-seat="${s.id}" style="${box(s)}">${n ? `<img src="${c.face || c.img}" alt=""><span data-l="${nameLen(n)}">${esc(n)}</span>` : ''}</div>`;
+  }).join('');
+  // 설정 칸의 작은 그림은 책상 모양(가로 1 : 세로 .8)을 지키고, 결과 화면은 Seat.layout이 화면에 맞춰 가로·세로를 따로 정합니다
+  return `<div class="room${o.flip ? ' flip' : ''}"><div class="chalk">칠판</div><div class="desks"${o.edit ? ` style="aspect-ratio:${plan.W}/${plan.H}${o.maxH ? `;max-width:calc(var(--map-h,${o.maxH}px)*${(plan.W / plan.H).toFixed(4)})` : ''}"` : ''}>${desks}</div></div>`;
+}
+/* 이름의 글자 너비 (한글 한 글자 = 1, 영문·숫자 = .58). 긴 이름은 Seat.layout이 글자를 줄여 책상 안에 넣습니다 */
+function nameLen(n) { let L = 0; for (const ch of n) L += ch.charCodeAt(0) < 128 ? .58 : 1; return +L.toFixed(2); }
+/* 빈자리 고르기: 맨 뒷줄부터 비웁니다. 짝 배치는 짝 단위로, 모둠 배치는 모둠마다 고르게 */
+function seatEmpties(plan, n, fixedIds, rng) {
+  const cand = plan.seats.filter(s => !s.off && !fixedIds.has(s.id)), E = plan.seats.filter(s => !s.off).length - n; if (E <= 0) return [];
+  const key = {}; rng.shuffle([...new Set(cand.map(s => s.unit))]).forEach((u, i) => { key[u] = i; });
+  const order = plan.mode === 'group' ? cand.sort((a, b) => b.k - a.k || key[a.unit] - key[b.unit]) : cand.sort((a, b) => b.r - a.r || key[a.unit] - key[b.unit] || a.c - b.c);
+  return order.slice(0, E).map(s => s.id);
+}
+/* 자리 정하기. 돌려주는 값: { at: 자리 → 이름, miss: 지키지 못한 조건 } 또는 자리가 모자라면 null */
+function seatSolve(plan, names, cond, lastUnits, rng) {
+  const usable = plan.seats.filter(s => !s.off); if (usable.length < names.length) return null;
+  const byId = {}; usable.forEach(s => { byId[s.id] = s; });
+  const fixed = {}, used = new Set();
+  for (const [id, nm] of Object.entries(cond.fixed || {})) if (byId[id] && names.includes(nm) && !used.has(nm)) { fixed[id] = nm; used.add(nm); }
+  const empty = new Set(seatEmpties(plan, names.length, new Set(Object.keys(fixed)), rng));
+  const free = usable.filter(s => !fixed[s.id] && !empty.has(s.id)), rest = names.filter(n => !used.has(n));
+  const has = new Set(names), front = cond.front.filter(n => has.has(n)), FR = cond.frontRows, gen = cond.gender || {}, mode = plan.mode;
+  const apart = cond.apart.filter(([a, b]) => has.has(a) && has.has(b));
+  const mate = {}; (lastUnits || []).forEach(u => u.forEach(a => u.forEach(b => { if (a !== b) (mate[a] = mate[a] || new Set()).add(b); })));
+  const near = (a, b) => mode === 'single' ? a.r === b.r && Math.abs(a.c - b.c) === 1 : a.unit === b.unit;
+  // 남녀 짝: 같은 성별끼리 앉는 짝이 아무리 잘해도 몇 쌍은 생기는지(남녀 수 차이 때문에)
+  const m = names.filter(n => gen[n] === 'm').length, f = names.filter(n => gen[n] === 'f').length, unmarked = names.length - m - f;
+  function cost(a) {
+    const seatOf = {}, units = {};
+    const put = (s, n) => { seatOf[n] = s; (units[s.unit] = units[s.unit] || []).push(n); };
+    for (const id in fixed) put(byId[id], fixed[id]);
+    for (let i = 0; i < free.length; i++) put(free[i], a[i]);
+    let fr = 0, ap = 0, last = 0, same = 0, solo = 0, imb = 0, close = 0;
+    for (const n of front) if (seatOf[n].r >= FR) fr++;
+    for (const [x, y] of apart) { const p = seatOf[x], q = seatOf[y]; if (near(p, q)) ap++; else if (mode !== 'group' && Math.abs(p.r - q.r) <= 1 && Math.abs(p.c - q.c) <= 1) close++; }
+    for (const u in units) {
+      const g = units[u];
+      if (g.length === 1) solo++;
+      for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (mate[g[i]] && mate[g[i]].has(g[j])) last++;
+      if (cond.mix) {
+        if (mode === 'pair') { if (g.length === 2 && gen[g[0]] && gen[g[0]] === gen[g[1]]) same++; }
+        else if (mode === 'group') { let b = 0, w = 0; g.forEach(n => { if (gen[n] === 'm') b++; else if (gen[n] === 'f') w++; }); imb += Math.max(0, Math.abs(b - w) - 1); }
+      }
+    }
+    const bound = cond.mix && mode === 'pair' ? Math.max(0, Math.ceil((Math.abs(m - f) - unmarked - solo) / 2)) : 0;
+    const over = Math.max(0, same - bound);
+    return { total: 1000 * (fr + ap) + (mode === 'pair' ? 10 : 1) * last + 10 * over + 3 * imb + 2 * close, fr, ap, last, over };
+  }
+  let best = null;
+  for (let t = 0; t < 300; t++) { const a = rng.shuffle(rest), c = cost(a); if (!best || c.total < best.c.total) best = { a, c }; if (!c.total) break; }   // 조건에 맞는 배치가 나올 때까지 통째로 다시 섞기
+  if (best.c.total && rest.length > 1) {   // 그래도 안 되면 두 사람씩 바꿔 가며 조건을 맞춥니다
+    let a = best.a.slice(), c = best.c, T = 20;
+    for (let it = 0; it < 40000 && c.total; it++) {
+      const i = Math.floor(rng.next() * a.length), j = Math.floor(rng.next() * a.length); if (i === j) continue;
+      [a[i], a[j]] = [a[j], a[i]]; const c2 = cost(a);
+      if (c2.total <= c.total || rng.next() < Math.exp((c.total - c2.total) / T)) { c = c2; if (c.total < best.c.total) best = { a: a.slice(), c }; } else [a[i], a[j]] = [a[j], a[i]];
+      T = Math.max(.5, T * .9997);
+    }
+  }
+  const at = Object.assign({}, fixed); free.forEach((s, i) => { at[s.id] = best.a[i]; });
+  const c = best.c, miss = [];
+  if (c.fr) miss.push(`앞자리 배려 ${c.fr}명`); if (c.ap) miss.push(`떨어뜨리기 ${c.ap}쌍`); if (c.over) miss.push(`남녀 짝 ${c.over}쌍`); if (c.last && mode !== 'group') miss.push(`지난번 짝과 다시 만난 ${c.last}쌍`);
+  return { at, miss, cost: c };
+}
+const seatUnits = (plan, at) => { const u = {}; plan.seats.forEach(s => { if (at[s.id]) (u[s.unit] = u[s.unit] || []).push(at[s.id]); }); return Object.values(u); };
+
+const Seat = {
+  cur: null, flip: false, swap: false, sel: null, mode: 'new',
+  run() {
+    const names = roster(), st = JSON.parse(JSON.stringify(TS.st)), plan = seatPlan(st), rng = makeRng(newSeed());
+    const sol = seatSolve(plan, names, Object.assign({}, TS.cond, { fixed: st.fixed }), TS.cond.avoid && TS.last ? TS.last.units : null, rng);
+    if (!sol) { toast('자리가 모자랍니다'); return; }
+    this.show({ st, names, at: sol.at, miss: sol.miss }, 'new', true);
+  },
+  openSaved() { const L = TS.last; if (L) this.show({ st: L.st, names: L.names || Object.values(L.at), at: L.at, miss: [], t: L.t }, 'saved', false); },
+  /* 자리표 화면. mode: new 방금 뽑음, saved 저장한 자리표, link 링크로 받은 자리표 */
+  async show(cur, mode, animate) {
+    this.cur = cur; this.mode = mode; this.flip = false; this.swap = false; this.sel = null;
+    const my = toolOpen(mode === 'new' ? '자리 뽑기' : mode === 'saved' ? '저장한 자리표' : '자리표', 'seat');
+    if (!Chars.list.length) { await Chars.load(); Chars.build(); }
+    Tool.act = a => this.act(a); Tool.onResize = () => this.layout();
+    Tool.key = e => { if (e.key === 'Escape') toolHome(); else return false; };
+    this.draw(animate);
+    if (!animate) { this.ready(); return; }
+    toolBar([['home', '그만하기'], ['skip', '결과 바로 보기', 'cta']]);
+    Music.play('seat');
+    const plan = seatPlan(cur.st), seated = plan.seats.filter(s => !s.off && cur.at[s.id]), how = TS.st.show, T = $('#tool'), R = () => T.getBoundingClientRect();
+    const go = s => {
+      const d = $(`#tool .desk[data-seat="${s.id}"]`); if (!d) return Promise.resolve();
+      const r = R(), b = d.getBoundingClientRect(), u = UI.u || 1, size = Math.min(b.width, b.height * 1.25) / u * 1.05, c = avaOf(Math.max(0, cur.names.indexOf(cur.at[s.id])));
+      return flyTo(c.img, { x: r.width / u / 2, y: r.height / u + size * .2 }, { x: (b.left - r.left + b.width / 2) / u, y: (b.top - r.top + b.height * .92) / u }, size, 620).then(() => { if (my === Tool.token) { d.classList.remove('wait'); Snd.play('tok'); } });
+    };
+    const flights = [];
+    if (how === 'one') { for (const s of shuffle(seated)) { flights.push(go(s)); await toolSleep(seated.length > 30 ? 260 : 380); if (my !== Tool.token) return; } }
+    else if (how === 'row') { for (let r = 0; r < plan.rows; r++) { seated.filter(s => s.r === r).forEach(s => flights.push(go(s))); await toolSleep(1000); if (my !== Tool.token) return; } }
+    else seated.forEach(s => flights.push(go(s)));
+    await Promise.all(flights); if (my !== Tool.token) return;
+    $$('#tool .desk.wait').forEach(d => d.classList.remove('wait'));
+    Music.stop(.2); Snd.play('fanfare'); buzz([60, 40, 120]); Fx.burst(90);
+    this.ready();
+  },
+  draw(wait) {   // 교실 그림을 다시 그립니다
+    const cur = this.cur, plan = seatPlan(cur.st), T = $('#tool');
+    T.innerHTML = `<div class="t-tools" id="seatTools"></div>${seatBoard(plan, { at: cur.at, names: cur.names, flip: this.flip, wait })}<p class="seat-view" id="seatView"></p>`;
+    $('#seatView').textContent = this.flip ? '교탁에서 본 모습' : '학생 자리에서 본 모습';
+    if (this.swap) T.classList.add('swap'); else T.classList.remove('swap');
+    this.layout();
+  },
+  layout() {   // 화면에 꽉 차게 교실 크기를 정합니다
+    const T = $('#tool'), d = $('.desks', T); if (!d) return; const plan = seatPlan(this.cur.st);
+    const W = T.clientWidth - 24, H = T.clientHeight - $('#seatTools').offsetHeight - $('.chalk', T).offsetHeight - $('#seatView').offsetHeight - 48;
+    // 책상 한 칸의 크기: 가로로 넓은 화면에서는 책상을 옆으로 늘려(얼굴 옆에 이름) 글자를 키우고, 세로 화면에서는 위아래로 조금 늘립니다
+    let sx = W / plan.W, sy = H / plan.H; if (sx > sy * 2.5) sx = sy * 2.5; if (sy > sx * 1.25) sy = sx * 1.25;
+    const dw = sx * .92, dh = sy * .8 * .92;
+    // 얼굴 옆에 이름(가로형)과 얼굴 아래 이름(세로형) 중 글자가 더 커지는 쪽을 고릅니다
+    const ihR = sy * .8 * .82, availR = dw * .86 - ihR - 4, fsR = Math.min(dh * .44, availR / 3.1), ihC = sy * .8 * .55, availC = dw * .94, fsC = Math.min(dh * .27, availC / 3.1);
+    const row = fsR > fsC, fs = clamp(row ? fsR : fsC, 7, 46), avail = row ? availR : availC;
+    d.style.width = sx * plan.W + 'px'; d.style.height = sy * plan.H + 'px'; d.classList.toggle('row', row);
+    d.style.setProperty('--dw', dw.toFixed(1) + 'px'); d.style.setProperty('--dh', dh.toFixed(1) + 'px'); d.style.setProperty('--ih', (row ? ihR : ihC).toFixed(1) + 'px');
+    $$('.desk span', d).forEach(sp => { sp.style.fontSize = Math.max(6, fs * Math.min(1, avail / ((+sp.dataset.l || 3) * fs * 1.04))).toFixed(1) + 'px'; });
+  },
+  ready() {   // 연출이 끝난 뒤: 단추들을 보여 줍니다
+    const m = this.mode, miss = this.cur.miss || [];
+    $('#seatTools').innerHTML = `<button type="button" class="chip-btn" data-act="flip">뒤집어 보기</button>${m === 'new' ? `<button type="button" class="chip-btn" data-act="swap" aria-pressed="${this.swap}">${this.swap ? '자리 바꾸기 끝' : '자리 바꾸기'}</button>` : ''}<button type="button" class="chip-btn" data-act="image">이미지 저장</button><button type="button" class="chip-btn" data-act="print">인쇄</button>${m !== 'link' ? '<button type="button" class="chip-btn" data-act="link">링크·QR</button>' : ''}${miss.length ? '<button type="button" class="chip-btn warn" data-act="miss">조건 확인</button>' : ''}`;
+    $('#tStat').textContent = m === 'saved' ? new Date(this.cur.t).toLocaleDateString('ko-KR') + ' 저장' : `${Object.keys(this.cur.at).length}명`;
+    toolBar(m === 'new' ? [['home', '처음으로'], ['again', '다시 뽑기'], ['save', '이 배치로 저장', 'cta']] : m === 'saved' ? [['home', '처음으로', 'cta']] : [['mine', '내 뽑기 만들기', 'cta']]);
+    this.layout();
+    if (miss.length && m === 'new') toast('일부 조건을 지키지 못했습니다. [조건 확인]을 눌러 보세요');
+  },
+  act(a) {
+    const cur = this.cur;
+    if (a === 'skip') { Tool.fast = true; $$('#tool .flyer').forEach(x => x.remove()); }
+    else if (a === 'again') this.run();
+    else if (a === 'mine') { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {} toolHome(); }
+    else if (a === 'flip') { this.flip = !this.flip; this.draw(false); this.ready(); }
+    else if (a === 'swap') { this.swap = !this.swap; this.sel = null; this.draw(false); this.ready(); if (this.swap) toast('바꿀 두 자리를 차례로 누르세요'); }
+    else if (a === 'save') { const plan = seatPlan(cur.st); TS.last = { t: Date.now(), st: cur.st, names: cur.names, at: cur.at, units: seatUnits(plan, cur.at) }; saveT(); toast("이 배치를 저장했습니다"); }
+    else if (a === 'miss') sheet({ title: '지키지 못한 조건', body: `<p>${esc(cur.miss.join(', '))}</p><p>조건끼리 서로 부딪히면 모두 맞출 수 없습니다. [다시 뽑기]를 하거나 조건을 줄여 보세요.</p>`, ok: '확인' });
+    else if (a === 'image') this.canvas().then(cv => saveImage(cv, `자리표_${today()}.png`));
+    else if (a === 'print') this.canvas().then(printImage);
+    else if (a === 'link') this.link();
+  },
+  tap(id) {   // 자리 바꾸기: 두 자리를 차례로 누르면 서로 바뀝니다
+    if (!this.swap) return;
+    if (!this.sel) { this.sel = id; $$('#tool .desk').forEach(d => d.classList.toggle('sel', d.dataset.seat === id)); return; }
+    const at = this.cur.at, a = at[this.sel], b = at[id];
+    if (b) at[this.sel] = b; else delete at[this.sel]; if (a) at[id] = a; else delete at[id];
+    this.sel = null; Snd.play('tok'); this.draw(false); this.ready();
+  },
+  async canvas() {   // 인쇄·저장용 자리표 그림 (흰 바탕)
+    const cur = this.cur, plan = seatPlan(cur.st), P = 60, W = 1600, s = (W - P * 2) / plan.W, top = 150, chalkH = 64, H = Math.round(top + chalkH + 40 + plan.H * s + P + 40);
+    const cv = el('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), F = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#1A1240'; g.textBaseline = 'middle';
+    g.font = `900 54px ${F}`; g.textAlign = 'left'; g.fillText('자리 배치표', P, 78);
+    g.font = `700 26px ${F}`; g.textAlign = 'right'; g.fillStyle = '#5B5390'; g.fillText(`${today()} · ${this.flip ? '교탁에서 본 모습' : '학생 자리에서 본 모습'}`, W - P, 84);
+    const y0 = this.flip ? top : top + chalkH + 40, cy = this.flip ? y0 + plan.H * s + 40 : top;
+    g.fillStyle = '#2B6A4D'; rr(P + (W - P * 2) * .2, cy, (W - P * 2) * .6, chalkH, 14); g.fill(); g.fillStyle = '#fff'; g.font = `900 30px ${F}`; g.textAlign = 'center'; g.fillText('칠판', W / 2, cy + chalkH / 2 + 2);
+    const faces = {}; await Promise.all(Object.values(cur.at).map(async n => { const c = avaOf(Math.max(0, cur.names.indexOf(n))); faces[n] = await loadImg(c.face || c.img); }));
+    for (const st of plan.seats) {
+      if (st.off) continue;
+      const x = P + (this.flip ? plan.W - st.x - 1 : st.x) * s + s * .04, y = y0 + (this.flip ? plan.H - st.y - .8 : st.y) * s + s * .03, w = s * .92, h = s * .74, n = cur.at[st.id];
+      rr(x, y, w, h, s * .09); g.lineWidth = 4; g.strokeStyle = '#1A1240';
+      if (!n) { g.setLineDash([12, 10]); g.strokeStyle = '#B9B4D6'; g.stroke(); g.setLineDash([]); continue; }
+      g.fillStyle = '#FFF6DC'; g.fill(); g.stroke();
+      const im = faces[n], fs = h * .52; if (im) g.drawImage(im, x + w / 2 - fs / 2, y + h * .05, fs, fs);
+      let size = Math.min(h * .27, 46); g.font = `900 ${size}px ${F}`; while (g.measureText(n).width > w * .9 && size > 12) { size -= 2; g.font = `900 ${size}px ${F}`; }
+      g.fillStyle = '#1A1240'; g.textAlign = 'center'; g.fillText(n, x + w / 2, y + h * .79);
+    }
+    return cv;
+  },
+  /* 자리표 링크: 결과 자체를 주소의 # 뒤에 담습니다(서버로 보내지 않습니다) */
+  encode() {
+    const c = this.cur, st = c.st, ids = seatPlan(st).seats.filter(s => !s.off).map(s => s.id);
+    // 첫 줄: 교실 모양, 둘째 줄: 없는 자리, 셋째 줄: 자리마다 앉은 학생의 명단 번호(캐릭터를 똑같이 보여 주려고), 그다음: 자리 순서대로 이름
+    const text = ['s1', st.mode, st.b, st.c, st.r, st.g, st.gs].join(',') + '\n' + st.off.join(' ') + '\n' + ids.map(id => c.at[id] ? Math.max(0, c.names.indexOf(c.at[id])).toString(36) : '').join(',') + '\n' + ids.map(id => c.at[id] || '').join('\n');
+    const bytes = new TextEncoder().encode(text); let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  },
+  decode(s) {
+    try {
+      const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/')), L = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))).split('\n');
+      const [ver, mode, b, c, r, g, gs] = L[0].split(','); if (ver !== 's1' || !['pair', 'single', 'group'].includes(mode)) return null;
+      const st = { mode, b: clamp(+b | 0, 1, 6), c: clamp(+c | 0, 1, 10), r: clamp(+r | 0, 1, 10), g: clamp(+g | 0, 2, 12), gs: +gs === 6 ? 6 : 4, off: L[1] ? L[1].split(' ') : [], fixed: {} };
+      const ids = seatPlan(st).seats.filter(x => !x.off).map(x => x.id), at = {}, names = Array(MAXN).fill(''), idx = (L[2] || '').split(','); let cnt = 0;
+      ids.forEach((id, i) => { const n = (L[3 + i] || '').slice(0, 40); if (!n) return; at[id] = n; let k = parseInt(idx[i], 36); if (!(k >= 0 && k < MAXN) || names[k]) k = names.indexOf(''); if (k >= 0) names[k] = n; cnt++; });
+      return cnt ? { st, names, at, miss: [] } : null;
+    } catch (e) { return null; }
+  },
+  link() {
+    const url = location.href.split('#')[0] + '#s=' + this.encode(), M = QR.make(url);
+    sheet({ title: '자리표 링크', ok: '링크 복사', body: `<p>이 QR이나 링크를 열면 이 자리표가 그대로 보입니다. 이름은 주소 안에만 담기고 서버로 보내지 않습니다.</p>${M ? '<canvas id="seatQr" class="qr"></canvas>' : '<p>명단이 길어서 QR은 만들 수 없습니다. 링크를 복사해 보내 주세요.</p>'}<input readonly value="${esc(url)}" aria-label="자리표 링크">`,
+      onOk: async () => { toast(await copyText(url) ? '링크를 복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요'); } });
+    if (M) QR.draw($('#seatQr'), M, 6);
+  },
+  check() {   // 주소에 자리표가 담겨 있으면 바로 보여 줍니다
+    const m = /^#s=([\w-]+)/.exec(location.hash); if (!m) return false;
+    const cur = this.decode(m[1]); if (!cur) { toast('자리표 링크를 읽지 못했습니다'); return false; }
+    Chars.load().then(() => { Chars.build(); this.show(cur, 'link', false); }); return true;
+  }
+};
+$('#tool').addEventListener('click', e => { const d = e.target.closest('.t-seat .desk'); if (d && Seat.swap) Seat.tap(d.dataset.seat); });
+
+/* ═════════ 모둠 뽑기 ═════════
+   학생들을 무작위로 모둠에 나눕니다. 인원은 모둠끼리 한 명 넘게 차이 나지 않게 합니다.
+   남녀 고르게를 켜면 남학생과 여학생을 따로 섞어 차례로 돌려서, 모둠마다 남녀 수가 한 명 넘게 차이 나지 않습니다. */
+function groupCount(n) { const gp = TS.gp; return n < 2 ? 0 : gp.by === 'count' ? gp.n : Math.max(1, Math.ceil(n / gp.size)); }
+function groupSizes(n, G) { if (!G) return ''; const a = Math.floor(n / G), x = n % G; return x ? `${a + 1}명 ${x}모둠, ${a}명 ${G - x}모둠` : `${a}명씩`; }
+/* 모둠 나누기. 돌려주는 값: { groups: [[이름…]…], miss: 지키지 못한 떨어뜨리기 쌍 수 } */
+function groupSolve(names, G, cond, opt, rng) {
+  G = clamp(G, 1, names.length);
+  const gen = cond.gender || {}, has = new Set(names), apart = opt.apart ? cond.apart.filter(([a, b]) => has.has(a) && has.has(b)) : [];
+  const deal = () => {
+    const order = opt.mix ? rng.shuffle(names.filter(n => gen[n] === 'm')).concat(rng.shuffle(names.filter(n => gen[n] === 'f')), rng.shuffle(names.filter(n => !gen[n]))) : rng.shuffle(names);
+    const gs = Array.from({ length: G }, () => []); order.forEach((n, i) => gs[i % G].push(n));
+    return rng.shuffle(gs).map(g => rng.shuffle(g));   // 어느 모둠이 한 명 더 많은지, 모둠 안의 순서도 무작위로
+  };
+  const bad = gs => { const of = {}; gs.forEach((g, i) => g.forEach(n => { of[n] = i; })); return apart.filter(([a, b]) => of[a] === of[b]).length; };
+  let best = null;
+  for (let t = 0; t < 400; t++) { const gs = deal(), b = bad(gs); if (!best || b < best.b) best = { gs, b }; if (!b) break; }
+  for (let it = 0; it < 3000 && best.b; it++) {   // 그래도 겹치면 같은 성별끼리 자리를 바꿔 봅니다(인원과 남녀 균형은 그대로)
+    const gs = best.gs.map(g => g.slice()), i = Math.floor(rng.next() * G), j = Math.floor(rng.next() * G); if (i === j) continue;
+    const a = Math.floor(rng.next() * gs[i].length), b = Math.floor(rng.next() * gs[j].length);
+    if (opt.mix && (gen[gs[i][a]] || '') !== (gen[gs[j][b]] || '')) continue;
+    [gs[i][a], gs[j][b]] = [gs[j][b], gs[i][a]]; const nb = bad(gs); if (nb <= best.b) best = { gs, b: nb };
+  }
+  let relaxed = false;
+  for (let it = 0; it < 4000 && best.b && opt.mix; it++) {   // 남녀 균형 때문에 도저히 안 되면, 떨어뜨리기를 먼저 지키고 남녀 균형을 조금 양보합니다
+    const gs = best.gs.map(g => g.slice()), i = Math.floor(rng.next() * G), j = Math.floor(rng.next() * G); if (i === j) continue;
+    const a = Math.floor(rng.next() * gs[i].length), b = Math.floor(rng.next() * gs[j].length);
+    [gs[i][a], gs[j][b]] = [gs[j][b], gs[i][a]]; const nb = bad(gs); if (nb < best.b) { best = { gs, b: nb }; relaxed = true; }
+  }
+  return { groups: best.gs, miss: best.b, relaxed };
+}
+
+const Group = {
+  cur: null,
+  run() {
+    const names = roster(), G = groupCount(names.length), rng = makeRng(newSeed());
+    const sol = groupSolve(names, G, TS.cond, { mix: TS.gp.mix, apart: TS.gp.apart }, rng);
+    this.show({ names, groups: sol.groups, miss: sol.miss, relaxed: sol.relaxed });
+  },
+  async show(cur) {
+    this.cur = cur; const my = toolOpen('모둠 뽑기', 'group'), G = cur.groups.length, T = $('#tool');
+    Tool.act = a => this.act(a); Tool.key = e => { if (e.key === 'Escape') toolHome(); else return false; }; Tool.onResize = () => this.layout();
+    T.innerHTML = `<div class="gp-board" id="gpBoard">${cur.groups.map((g, i) => `<section class="gp-card" style="--h:${(i * 47) % 360}"><h3>${i + 1}모둠 <small>${g.length}명</small></h3><ul>${g.map(n => { const c = avaOf(cur.names.indexOf(n)); return `<li class="wait" data-n="${esc(n)}"><img src="${c.face || c.img}" alt=""><span>${esc(n)}</span></li>`; }).join('')}</ul></section>`).join('')}</div>`;
+    this.layout(); toolBar([['home', '그만하기'], ['skip', '결과 바로 보기', 'cta']]); $('#tStat').textContent = `${cur.names.length}명 → ${G}모둠`;
+    Music.play('seat');
+    const R = () => T.getBoundingClientRect(), u = UI.u || 1;
+    const go = li => { const r = R(), b = li.getBoundingClientRect(), size = Math.max(34, b.height / u * 1.5), c = avaOf(cur.names.indexOf(li.dataset.n)); return flyTo(c.img, { x: r.width / u / 2, y: r.height / u + size * .2 }, { x: (b.left - r.left) / u + size * .45, y: (b.top - r.top + b.height) / u }, size, 560).then(() => { if (my === Tool.token) { li.classList.remove('wait'); Snd.play('tok'); } }); };
+    const order = [], max = Math.max(...cur.groups.map(g => g.length)), cards = $$('.gp-card', T);
+    for (let k = 0; k < max; k++) cards.forEach(c => { const li = $$('li', c)[k]; if (li) order.push(li); });   // 1모둠 첫째, 2모둠 첫째 … 순서로 한 명씩
+    const flights = [];
+    if (TS.gp.show === 'one') { for (const li of order) { flights.push(go(li)); await toolSleep(order.length > 30 ? 220 : 330); if (my !== Tool.token) return; } }
+    else order.forEach(li => flights.push(go(li)));
+    await Promise.all(flights); if (my !== Tool.token) return;
+    $$('#tool li.wait').forEach(li => li.classList.remove('wait'));
+    Music.stop(.2); Snd.play('fanfare'); buzz([60, 40, 120]); Fx.burst(90);
+    toolBar([['home', '처음으로'], ['copy', '결과 복사'], ['image', '이미지 저장'], ['again', '다시 나누기', 'cta']]);
+    if (cur.miss) toast(`떨어뜨리기 조건 ${cur.miss}쌍을 지키지 못했습니다. 다시 나누거나 모둠 수를 늘려 보세요`);
+    else if (cur.relaxed) toast('떨어뜨리기 조건을 지키려고 남녀 균형을 조금 양보했습니다');
+  },
+  layout() {   // 모둠 수와 화면 크기에 맞춰 카드를 몇 줄로 놓을지, 카드 안의 이름을 몇 칸으로 나눌지 정합니다(글자가 가장 커지는 쪽)
+    const b = $('#gpBoard'); if (!b || !this.cur) return; const G = this.cur.groups.length, max = Math.max(...this.cur.groups.map(g => g.length)), W = b.clientWidth, H = b.clientHeight; let best = 0, cols = 1, m = 1;
+    for (let c = 1; c <= G; c++) for (let k = 1; k <= 4; k++) { const r = Math.ceil(G / c), w = W / c - 10, h = H / r - 10, row = Math.min((h - 58) / Math.ceil(max / k), (w - 16) / k / 4.4); if (row > best + .01) { best = row; cols = c; m = k; } }
+    b.style.setProperty('--cols', cols); b.style.setProperty('--lr', Math.ceil(max / m)); b.style.setProperty('--row', clamp(best, 9, 46).toFixed(1) + 'px');
+  },
+  text() { return this.cur.groups.map((g, i) => `${i + 1}모둠: ${g.join(', ')}`).join('\n'); },
+  async act(a) {
+    if (a === 'skip') { Tool.fast = true; $$('#tool .flyer').forEach(x => x.remove()); }
+    else if (a === 'again') this.run();
+    else if (a === 'copy') toast(await copyText(this.text()) ? '모둠 결과를 복사했습니다' : '복사하지 못했습니다');
+    else if (a === 'image') saveImage(await this.canvas(), `모둠_${today()}.png`);
+  },
+  async canvas() {
+    const cur = this.cur, G = cur.groups.length, cols = G <= 3 ? G : G <= 8 ? Math.ceil(G / 2) : Math.ceil(G / 3), rows = Math.ceil(G / cols), max = Math.max(...cur.groups.map(g => g.length));
+    const P = 50, W = 1600, cw = (W - P * 2 - (cols - 1) * 24) / cols, rh = 62, ch = 84 + max * rh + 20, H = 150 + rows * (ch + 24) + P;
+    const cv = el('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), F = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle'; g.fillStyle = '#1A1240'; g.font = `900 54px ${F}`; g.textAlign = 'left'; g.fillText('모둠 편성표', P, 78);
+    g.font = `700 26px ${F}`; g.textAlign = 'right'; g.fillStyle = '#5B5390'; g.fillText(today(), W - P, 84);
+    const faces = {}; await Promise.all(cur.names.map(async (n, i) => { const c = avaOf(i); faces[n] = await loadImg(c.face || c.img); }));
+    cur.groups.forEach((grp, i) => {
+      const x = P + (i % cols) * (cw + 24), y = 130 + Math.floor(i / cols) * (ch + 24);
+      rr(x, y, cw, ch, 22); g.fillStyle = '#FFF6DC'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#1A1240'; g.stroke();
+      g.fillStyle = '#1A1240'; g.textAlign = 'left'; g.font = `900 34px ${F}`; g.fillText(`${i + 1}모둠`, x + 22, y + 44);
+      g.textAlign = 'right'; g.font = `700 24px ${F}`; g.fillStyle = '#5B5390'; g.fillText(`${grp.length}명`, x + cw - 22, y + 46);
+      grp.forEach((n, k) => { const yy = y + 84 + k * rh; if (faces[n]) g.drawImage(faces[n], x + 18, yy, 54, 54); let size = 32; g.font = `800 ${size}px ${F}`; while (g.measureText(n).width > cw - 110 && size > 14) { size -= 2; g.font = `800 ${size}px ${F}`; } g.fillStyle = '#1A1240'; g.textAlign = 'left'; g.fillText(n, x + 84, yy + 29); });
+    });
+    return cv;
+  }
+};
+
+/* ═════════ 퀴즈 경주 ═════════
+   수업 게임입니다. 문제를 맞힌 모둠의 ＋ 단추를 누르면 그 모둠의 캐릭터가 전진하고, 먼저 결승선에 닿는 모둠이 이깁니다.
+   선생님이 직접 조작하는 화면이라 같이 보기 링크나 씨앗 번호는 쓰지 않습니다(주사위만 무작위). */
+const Quiz = {
+  teams: [], pos: [], hist: [], done: false,
+  open() {
+    this.teams = quizTeams(); this.pos = this.teams.map(() => 0); this.hist = []; this.done = false;
+    toolOpen('퀴즈 경주', 'quiz'); Music.stop(.2);
+    const goal = TS.qz.goal, order = shuffle(Chars.list.map(c => c.id)); this.ch = this.teams.map((_, i) => Chars.list[order[i % order.length]]);
+    $('#tool').innerHTML = `<div class="qz-lanes" style="--n:${this.teams.length}">${this.teams.map((t, i) => `
+      <div class="qz-lane" data-i="${i}"><div class="qz-name"><kbd>${i < 9 ? i + 1 : i === 9 ? 0 : ''}</kbd><span>${esc(t)}</span></div>
+        <div class="qz-track" style="--goal:${goal}">${'<i></i>'.repeat(goal)}<img class="qz-run" src="${this.ch[i].img}" alt=""><b class="qz-pop"></b></div>
+        <div class="qz-btns"><button type="button" class="qz-minus" data-q="-" aria-label="${esc(t)} 한 칸 뒤로">−</button><button type="button" class="qz-plus" data-q="+" aria-label="${esc(t)} 전진">＋</button></div></div>`).join('')}</div><div class="qz-win" id="qzWin" hidden></div>`;
+    $('#tStat').textContent = `결승선까지 ${goal}칸${TS.qz.dice ? ' · 주사위' : ''}`;
+    Tool.act = a => { if (a === 'undo') this.undo(); else if (a === 't10') Timer.show(10, true); else if (a === 't30') Timer.show(30, true); else if (a === 'again') this.open(); };
+    Tool.key = e => { if (/^[0-9]$/.test(e.key)) { const i = e.key === '0' ? 9 : +e.key - 1; if (i < this.teams.length) this.move(i, 1); } else if (e.key === 'Backspace') this.undo(); else if (e.key === 'Escape') toolHome(); else return false; };
+    Tool.onResize = () => this.layout();
+    this.bar(); this.layout(); this.draw();
+  },
+  layout() {   // 줄 높이와 길 너비에 맞춰 캐릭터 크기를 정합니다
+    const box = $('#tool .qz-lanes'), tr = $('#tool .qz-track'); if (!box || !tr) return;
+    const n = this.teams.length, nm = $('#tool .qz-name'), stacked = nm.getBoundingClientRect().bottom <= tr.getBoundingClientRect().top + 2, h = (box.clientHeight - (n - 1) * 6) / n - (stacked ? nm.offsetHeight + 6 : 0);   // 좁은 화면(이름이 길 위에 있을 때)은 캐릭터가 이름을 가리지 않게
+    box.style.setProperty('--rs', Math.floor(clamp(Math.min(h * .98, tr.clientWidth / 4.5), 24, 130)) + 'px');
+  },
+  bar() { toolBar(this.done ? [['home', '처음으로'], ['again', '한 판 더', 'cta']] : [['home', '그만하기'], ['undo', '한 수 무르기'], ['t10', '⏱ 10초'], ['t30', '⏱ 30초']]); },
+  draw() { const goal = TS.qz.goal; $$('#tool .qz-lane').forEach((L, i) => { $('.qz-run', L).style.left = `calc(${this.pos[i] / goal} * (100% - var(--rs)))`; L.classList.toggle('lead', this.pos[i] > 0 && this.pos[i] === Math.max(...this.pos)); $('.qz-minus', L).disabled = this.done || this.pos[i] <= 0; $('.qz-plus', L).disabled = this.done; }); },
+  move(i, dir) {
+    if (this.done) return; const goal = TS.qz.goal, before = this.pos[i];
+    const step = dir < 0 ? -1 : TS.qz.dice ? 1 + Math.floor(Math.random() * 3) : 1;
+    this.pos[i] = clamp(before + step, 0, goal); if (this.pos[i] === before) return;
+    this.hist.push([i, before]); const L = $$('#tool .qz-lane')[i], pop = $('.qz-pop', L);
+    pop.textContent = step > 0 ? '+' + step : '−1'; pop.classList.remove('go'); pop.getBoundingClientRect(); pop.classList.add('go'); pop.style.left = `calc(${this.pos[i] / goal} * (100% - var(--rs)))`;
+    Snd.play(step > 0 ? (step > 1 ? 'boost' : 'goal') : 'slip'); buzz(30); this.draw();
+    if (this.pos[i] >= goal) this.win(i);
+  },
+  undo() { if (this.done) return; const h = this.hist.pop(); if (!h) return; this.pos[h[0]] = h[1]; Snd.play('tick'); this.draw(); },
+  win(i) {
+    this.done = true; Timer.hide(); this.draw(); this.bar();
+    const rank = this.teams.map((t, k) => [t, this.pos[k], k]).sort((a, b) => b[1] - a[1] || a[2] - b[2]);
+    $('#qzWin').innerHTML = `<div class="qz-card"><p>🏆 우승</p><img src="${this.ch[i].img}" alt=""><strong>${esc(this.teams[i])}</strong><ol>${rank.map(([t, p]) => `<li><b>${1 + this.pos.filter(x => x > p).length}등</b><span>${esc(t)}</span><i>${p}칸</i></li>`).join('')}</ol></div>`;
+    setTimeout(() => { if (this.done && $('#qzWin')) { $('#qzWin').hidden = false; Snd.play('fanfare'); buzz([60, 40, 120]); Fx.burst(120); } }, 650);
+  }
+};
+$('#tool').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b || b.disabled) return; Quiz.move(+b.closest('.qz-lane').dataset.i, b.dataset.q === '+' ? 1 : -1); });
+
 /* 화면 크기가 바뀌면 다시 배치합니다. */
 function watch(node, fn) {
   fn();
@@ -3725,7 +4986,7 @@ function runFrames(step, render, isOver) {
    여기서는 계산만 하고, 일어난 일은 emit으로 알려서 화면(3D 또는 2D)이 그리게 합니다. */
 function makeRace(entrants, mode, count, emit, rng = Seed.fork(2)) {
   const { rnd, pick, shuffle, next: rand } = rng;   // 결과에 영향을 주는 무작위는 모두 씨앗 난수에서
-  const n = entrants.length, BASE = 1 / 24;
+  const n = entrants.length, BASE = SHORT ? 1 / 13 : 1 / 24;   // 한 바퀴에 걸리는 시간(초)의 역수. 짧게 하기면 13초쯤
   const R = entrants.map(e => ({ e, pos: 0, v: 1, tv: 1, nt: 0, boost: 0, mud: 0, stun: 0, spin: 0, warp: 0, shield: false, done: false, rank: 0, item: null, cross: 0 }));
   const sim = shuffle(R);   // 화면은 명단 순서, 계산 순서는 무작위
   const S = { t: 0, fin: 0, over: false, n, need: mode === 'top' ? count : mode === 'bottom' ? n - count : n - 1 };
@@ -3926,10 +5187,10 @@ async function playRace2D(ctx) {
 
   stat(`골인 0/${n}`);
   Cast.say(mode === 'bottom' ? '🏁 늦게 들어올수록 뽑힙니다. 준비!' : '🏁 선수들이 출발선에 섰습니다. 준비!', 3);
-  await countdown();
+  await countdown(); Music.play('race');
   Cast.say('🏁 출발했습니다! 누가 앞서 나갈까요?', 1);
   await runFrames(race.step, render, () => race.S.over);
-  Snd.play('whistle'); Cast.say('🏁 경기 종료!', 3);
+  Music.stop(.4); Snd.play('whistle'); Cast.say('🏁 경기 종료!', 3);
   await Clock.sleep(1300);
   const res = race.result();
   return { ranking: res.ranking, picks: res.picks };
@@ -3965,7 +5226,7 @@ async function playSurv2D(ctx) {
   let round = 0, outSeq = 0, revived = 0;
   stat(`${n}명 생존`);
   Cast.say(target === 1 ? '⚡ 마지막 한 명이 남을 때까지 버팁니다. 준비!' : `⚡ ${target}명이 남을 때까지 버팁니다. 준비!`, 3);
-  await countdown();
+  await countdown(); Music.play('dalgona');
 
   while (alive().length > target) {
     round++;
@@ -4102,8 +5363,9 @@ async function playTug(ctx) {
     teams.forEach(T => { T.mod = 0; T.modT = 0; }); render();
     stat(bo === 3 ? `${game}판, 청 ${teams[0].score} 대 ${teams[1].score} 홍` : '한 판 승부');
     Cast.say(game === 1 ? '💪 청팀 대 홍팀, 줄다리기를 시작합니다' : `💪 ${game}판을 시작합니다`, 3);
-    await countdown();
+    await countdown(); Music.play('tug', { restart: true });
     await runFrames(step, render, () => over);
+    Music.stop(.3);
     const w = x < 0 ? 0 : 1; teams[w].score++;
     teams.forEach(T => { T.mod = 0; T.modT = 0; }); render(); showWins();
     if (bo === 3) stat(`${game}판, 청 ${teams[0].score} 대 ${teams[1].score} 홍`);
@@ -4168,6 +5430,7 @@ function showResult(ctx, res) {
   $('.res-main').scrollTop = 0;
   setScreen('scrResult');
   Snd.play('fanfare'); buzz([60, 40, 120]); Fx.burst();
+  Music.play('result', { delay: 1.15, loops: 2 });   // 팡파르가 끝난 뒤 축하 음악을 두 바퀴만
 }
 $('#resBar').addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !G.last) return;
@@ -4182,7 +5445,7 @@ $('#resBar').addEventListener('click', async e => {
 });
 
 /* ═════════ 시작 ═════════ */
-renderSound(); renderSaved(); renderMode(); refresh(); Chars.load().then(() => Shell.init()); Share.init();
+renderSound(); renderSaved(); renderMode(); Uses.init(); refresh(); Chars.load().then(() => Shell.init()); Share.init(); Seat.check(); addEventListener('hashchange', () => Seat.check());
 setTimeout(() => $('#scrSetup').classList.remove('intro'), 1500);   // 막이 열리는 장면은 처음 한 번만
 document.addEventListener('gesturestart', e => e.preventDefault());   // 아이폰에서 실수로 확대되는 것을 막습니다
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
